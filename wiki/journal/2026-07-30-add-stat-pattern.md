@@ -2,7 +2,9 @@
 date: 2026-07-30
 topics: [component-catalog]
 plan: none
-pr: pending
+pr: https://github.com/jfusco/ui-design-brain/pull/108
+issue: https://github.com/jfusco/ui-design-brain/issues/113
+issues: ["https://github.com/jfusco/ui-design-brain/issues/113"]
 ---
 # Add the Stat pattern
 

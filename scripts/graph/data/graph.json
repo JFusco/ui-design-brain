@@ -1595,10 +1595,27 @@
         "component-catalog"
       ],
       "aliases": [],
-      "prs": [],
-      "issues": [],
-      "githubRefs": [],
-      "bytes": 1592,
+      "prs": [
+        "108"
+      ],
+      "issues": [
+        "113"
+      ],
+      "githubRefs": [
+        {
+          "kind": "pull-request",
+          "repository": "jfusco/ui-design-brain",
+          "number": 108,
+          "url": "https://github.com/jfusco/ui-design-brain/pull/108"
+        },
+        {
+          "kind": "issue",
+          "repository": "jfusco/ui-design-brain",
+          "number": 113,
+          "url": "https://github.com/jfusco/ui-design-brain/issues/113"
+        }
+      ],
+      "bytes": 1760,
       "degree": 3
     },
     {
@@ -3786,6 +3803,7 @@
         "plan capture"
       ],
       "prs": [
+        "108",
         "99",
         "87",
         "86",
@@ -3817,6 +3835,12 @@
         "8"
       ],
       "githubRefs": [
+        {
+          "kind": "pull-request",
+          "repository": "jfusco/ui-design-brain",
+          "number": 108,
+          "url": "https://github.com/jfusco/ui-design-brain/pull/108"
+        },
         {
           "kind": "pull-request",
           "repository": "jfusco/ui-design-brain",
@@ -3980,7 +4004,7 @@
           "url": "https://github.com/verndale/ui-design-brain/issues/8"
         }
       ],
-      "bytes": 9072,
+      "bytes": 9221,
       "degree": 24
     },
     {
