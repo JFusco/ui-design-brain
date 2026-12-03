@@ -2,9 +2,6 @@
 date: 2026-07-30
 topics: [component-catalog]
 plan: none
-pr: https://github.com/jfusco/ui-design-brain/pull/108
-issue: https://github.com/jfusco/ui-design-brain/issues/113
-issues: ["https://github.com/jfusco/ui-design-brain/issues/113"]
 ---
 # Add the Stat pattern
 
@@ -18,6 +15,8 @@ issues: ["https://github.com/jfusco/ui-design-brain/issues/113"]
 - Added the **Stat** canonical (70 → 71): new `patterns/stat.md`, a manifest entry between `Stack` and `Stepper`, an `index.md` list row, and the README count bumped in its three places.
 - No aliases — both retrospectives named the concept "Stat"/"Stats" (the canonical itself); a future project that uses "Metric" or "KPI" adds that alias with its own consumer evidence.
 - Added the reciprocal confusable-neighbor cross-reference in `progress-indicator.md` (Progress indicator ↔ Stat). The Stat → Card pointer is compositional, not a confusable pair, so it is left one-way.
+
+July’s [introducing commit](https://github.com/JFusco/ui-design-brain/commit/09e96417d316cc34b8e5a3c3541f8af816a141f4) added the pattern and this journal entry together.
 
 ## Files
 

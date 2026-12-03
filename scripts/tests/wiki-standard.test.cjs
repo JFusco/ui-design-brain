@@ -147,13 +147,35 @@ test("merged-PR context normalizes portable aliases without a durable snapshot",
   }), /string hash and subject/);
 });
 
+test("a lockfile merge preserves unrelated pending journal and plan evidence", async (t) => {
+  const wiki = fs.mkdtempSync(path.join(os.tmpdir(), "brain-unrelated-journal-"));
+  t.after(() => fs.rmSync(wiki, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(wiki, "journal"));
+  fs.mkdirSync(path.join(wiki, "plans"));
+  const journal = path.join(wiki, "journal", "stat.md");
+  const plan = path.join(wiki, "plans", "INDEX.md");
+  const pending = "---\npr: pending\nfollow_up_pr: pending\nplan: plans/stat.md\n---\n# Stat\n";
+  const planIndex = "| 2026-07-30 | [Stat](stat.md) | completed | — | catalog |\n";
+  fs.writeFileSync(journal, pending);
+  fs.writeFileSync(plan, planIndex);
+  const context = { schemaVersion: 1, repository: "jfusco/ui-design-brain", number: 110, title: "Lockfile maintenance", body: "Closes #111", url: "https://github.com/jfusco/ui-design-brain/pull/110", changedPaths: ["pnpm-lock.yaml"], commits: [] };
+  await reconcileMerge(context, wiki);
+  assert.equal(fs.readFileSync(journal, "utf8"), pending);
+  assert.equal(fs.readFileSync(plan, "utf8"), planIndex);
+  await reconcileMerge({ ...context, changedPaths: ["wiki/journal/stat.md"] }, wiki);
+  const bound = fs.readFileSync(journal, "utf8");
+  assert.ok(bound.includes(`pr: ${context.url}\n`));
+  assert.ok(bound.includes(`follow_up_pr: ${context.url}\n`));
+  assert.ok(fs.readFileSync(plan, "utf8").includes(context.url));
+});
+
 test("manual replay merges closing issues into a journal that already cites the PR", async (t) => {
   const wiki = fs.mkdtempSync(path.join(os.tmpdir(), "brain-prefilled-pr-"));
   t.after(() => fs.rmSync(wiki, { recursive: true, force: true }));
   fs.mkdirSync(path.join(wiki, "journal"));
   const journal = path.join(wiki, "journal", "change.md");
   fs.writeFileSync(journal, "---\npr: https://github.com/verndale/ui-design-brain/pull/43\nissue: pending\ntopics: []\n---\n# Change\n");
-  const context = { schemaVersion: 1, repository: "verndale/ui-design-brain", number: 43, title: "Change", body: "Closes #43 and other/repo#12.", url: "https://github.com/verndale/ui-design-brain/pull/43", changedPaths: ["wiki/journal/change.md"], commits: [] };
+  const context = { schemaVersion: 1, repository: "verndale/ui-design-brain", number: 43, title: "Change", body: "Closes #43 and other/repo#12.", url: "https://github.com/verndale/ui-design-brain/pull/43", changedPaths: ["pnpm-lock.yaml"], commits: [] };
   const first = await reconcileMerge(context, wiki);
   const text = fs.readFileSync(journal, "utf8");
   assert.match(text, /^issue: https:\/\/github\.com\/verndale\/ui-design-brain\/issues\/43$/m);

@@ -148,25 +148,25 @@ async function run(inputContext, wikiDir) {
   if (fs.existsSync(journalDir)) {
     for (const name of fs.readdirSync(journalDir)) {
       if (!name.endsWith(".md")) continue;
-      if (prJournal.size > 0 && !prJournal.has(`wiki/journal/${name}`)) continue;
+      const authored = prJournal.has(`wiki/journal/${name}`);
       const p = path.join(journalDir, name);
       let text = fs.readFileSync(p, "utf8");
       const pr = fm.readField(text, "pr");
       const followUpPr = fm.readField(text, "follow_up_pr");
-      if (pr === ctx.url || followUpPr === ctx.url) entryReferencesPr = true;
-      if (pr === "pending") {
+      const citesPr = pr === ctx.url || followUpPr === ctx.url;
+      if (!authored && !citesPr) continue;
+      entryReferencesPr = true;
+      if (authored && pr === "pending") {
         text = fm.setField(text, "pr", ctx.url);
         text = mergeIssueFields(text, issueRefs);
         fs.writeFileSync(p, text);
         changes.push(`filled pr in journal/${name}`);
-        entryReferencesPr = true;
       }
-      if (followUpPr === "pending") {
+      if (authored && followUpPr === "pending") {
         text = fm.setField(text, "follow_up_pr", ctx.url);
         text = mergeIssueFields(text, issueRefs);
         fs.writeFileSync(p, text);
         changes.push(`filled follow-up pr in journal/${name}`);
-        entryReferencesPr = true;
       }
       if (fm.readField(text, "pr") === ctx.url || fm.readField(text, "follow_up_pr") === ctx.url) {
         const reconciled = mergeIssueFields(text, issueRefs);
@@ -176,12 +176,8 @@ async function run(inputContext, wikiDir) {
           changes.push(`reconciled closing issues in journal/${name}`);
         }
       }
-      if (prJournal.has(`wiki/journal/${name}`) && pr !== "pending" && followUpPr !== "pending") {
-        entryReferencesPr = true;
-      }
-      // An entry tied to this PR names the executed plan in its `plan:` field —
-      // the reliable trigger for the plans pass when the PR body omits the path.
-      if (pr === ctx.url || pr === "pending" || followUpPr === ctx.url || followUpPr === "pending") {
+      // A referenced plan belongs to this merge only once its journal cites the PR.
+      if (citesPr || pr === "pending" || followUpPr === "pending") {
         const planField = fm.readField(text, "plan");
         const m = planField && planField.match(/([a-z0-9-]+)\.md/i);
         if (m) journalPlanRefs.add(m[1]);
