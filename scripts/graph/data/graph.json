@@ -1,7 +1,7 @@
 {
   "counts": {
-    "nodes": 167,
-    "edges": 452,
+    "nodes": 168,
+    "edges": 455,
     "byType": {
       "root-doc": 4,
       "skill-index": 1,
@@ -9,18 +9,18 @@
       "ui-pattern": 82,
       "skill": 1,
       "wiki-index": 3,
-      "wiki-journal": 57,
+      "wiki-journal": 58,
       "wiki-plan": 14,
       "wiki-topic": 4
     },
     "byEdgeType": {
       "catalogs": 82,
       "covers": 5,
-      "links-to": 154,
+      "links-to": 156,
       "plan": 14,
       "references": 4,
       "see-also": 118,
-      "topic": 75
+      "topic": 76
     }
   },
   "nodes": [
@@ -1439,8 +1439,8 @@
       "prs": [],
       "issues": [],
       "githubRefs": [],
-      "bytes": 16826,
-      "degree": 63
+      "bytes": 16996,
+      "degree": 64
     },
     {
       "id": "wiki/journal/2026-07-23-close-consumer-catalog-gaps.md",
@@ -1595,27 +1595,10 @@
         "component-catalog"
       ],
       "aliases": [],
-      "prs": [
-        "108"
-      ],
-      "issues": [
-        "113"
-      ],
-      "githubRefs": [
-        {
-          "kind": "pull-request",
-          "repository": "jfusco/ui-design-brain",
-          "number": 108,
-          "url": "https://github.com/jfusco/ui-design-brain/pull/108"
-        },
-        {
-          "kind": "issue",
-          "repository": "jfusco/ui-design-brain",
-          "number": 113,
-          "url": "https://github.com/jfusco/ui-design-brain/issues/113"
-        }
-      ],
-      "bytes": 1760,
+      "prs": [],
+      "issues": [],
+      "githubRefs": [],
+      "bytes": 1753,
       "degree": 3
     },
     {
@@ -3162,6 +3145,30 @@
       "degree": 4
     },
     {
+      "id": "wiki/journal/2026-12-03-scope-wiki-journal-evidence.md",
+      "label": "Scope wiki evidence to its owning merge",
+      "type": "wiki-journal",
+      "dir": "wiki/journal",
+      "topics": [
+        "graph-wiki-subsystem"
+      ],
+      "aliases": [],
+      "prs": [],
+      "issues": [
+        "171"
+      ],
+      "githubRefs": [
+        {
+          "kind": "issue",
+          "repository": "jfusco/ui-design-brain",
+          "number": 171,
+          "url": "https://github.com/jfusco/ui-design-brain/issues/171"
+        }
+      ],
+      "bytes": 728,
+      "degree": 3
+    },
+    {
       "id": "wiki/MECHANICS.md",
       "label": "Wiki Mechanics",
       "type": "wiki-index",
@@ -4004,8 +4011,8 @@
           "url": "https://github.com/verndale/ui-design-brain/issues/8"
         }
       ],
-      "bytes": 9221,
-      "degree": 24
+      "bytes": 9416,
+      "degree": 26
     },
     {
       "id": "wiki/topics/packaging-and-distribution.md",
@@ -4983,6 +4990,13 @@
     },
     {
       "source": "wiki/INDEX.md",
+      "target": "wiki/journal/2026-12-03-scope-wiki-journal-evidence.md",
+      "type": "links-to",
+      "count": 1,
+      "anchors": []
+    },
+    {
+      "source": "wiki/INDEX.md",
       "target": "wiki/plans/INDEX.md",
       "type": "links-to",
       "count": 2,
@@ -5455,6 +5469,13 @@
       "target": "wiki/journal/2026-11-03-restore-personal-wiki-writers.md",
       "type": "links-to",
       "count": 2,
+      "anchors": []
+    },
+    {
+      "source": "wiki/topics/graph-wiki-subsystem.md",
+      "target": "wiki/journal/2026-12-03-scope-wiki-journal-evidence.md",
+      "type": "links-to",
+      "count": 1,
       "anchors": []
     },
     {
@@ -6735,6 +6756,11 @@
     {
       "source": "wiki/journal/2026-11-08-release-maintenance-policy.md",
       "target": "wiki/topics/packaging-and-distribution.md",
+      "type": "topic"
+    },
+    {
+      "source": "wiki/journal/2026-12-03-scope-wiki-journal-evidence.md",
+      "target": "wiki/topics/graph-wiki-subsystem.md",
       "type": "topic"
     },
     {

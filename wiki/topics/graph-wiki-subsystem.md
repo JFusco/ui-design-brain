@@ -20,6 +20,8 @@ The deterministic knowledge graph + Sigma.js viewer and the context wiki (journa
 
 ## Decisions
 
+- 2026-12-03 — [Scope wiki evidence to its owning merge](../journal/2026-12-03-scope-wiki-journal-evidence.md). A replay uses the journal’s existing PR evidence to reconcile closing issues.
+
 - 2026-12-02 — chore(deps): pin dependencies [skip release] ([jfusco/ui-design-brain PR #108](https://github.com/jfusco/ui-design-brain/pull/108))
 - 2026-11-05 — ci(commitlint): refuse drafts and skip wiki releases ([jfusco/ui-design-brain PR #99](https://github.com/jfusco/ui-design-brain/pull/99))
 - 2026-11-04 — ci(wiki): restore verified personal wiki automation ([jfusco/ui-design-brain PR #87](https://github.com/jfusco/ui-design-brain/pull/87))
