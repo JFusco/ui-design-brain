@@ -1,3 +1,9 @@
+## [1.18.10](https://github.com/JFusco/ui-design-brain/compare/v1.18.9...v1.18.10) (2026-12-03)
+
+### Bug Fixes
+
+* **wiki:** scope pending journal evidence ([d85f7d1](https://github.com/JFusco/ui-design-brain/commit/d85f7d165e12de825d7fecce4503c4d0cd9f8992))
+
 ## [1.18.9](https://github.com/JFusco/ui-design-brain/compare/v1.18.8...v1.18.9) (2026-11-05)
 
 ## [1.18.8](https://github.com/JFusco/ui-design-brain/compare/v1.18.7...v1.18.8) (2026-11-05)
