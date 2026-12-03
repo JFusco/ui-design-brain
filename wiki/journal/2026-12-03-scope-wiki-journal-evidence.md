@@ -2,8 +2,9 @@
 date: 2026-12-03
 topics: [graph-wiki-subsystem]
 plan: none
-pr: pending
+pr: https://github.com/jfusco/ui-design-brain/pull/172
 issue: https://github.com/JFusco/ui-design-brain/issues/171
+issues: ["https://github.com/jfusco/ui-design-brain/issues/171"]
 ---
 # Scope wiki evidence to its owning merge
 
