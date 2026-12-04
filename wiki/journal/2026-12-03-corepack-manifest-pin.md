@@ -2,9 +2,9 @@
 date: 2026-12-03
 topics: [packaging-and-distribution]
 plan: plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md
-pr: pending
+pr: https://github.com/jfusco/ui-design-brain/pull/178
 issue: https://github.com/JFusco/ui-design-brain/issues/177
-issues: ["https://github.com/JFusco/ui-design-brain/issues/177"]
+issues: ["https://github.com/jfusco/ui-design-brain/issues/177"]
 ---
 # Provision the manifest's pnpm pin in GitHub Actions
 
