@@ -1,7 +1,7 @@
 {
   "counts": {
-    "nodes": 168,
-    "edges": 455,
+    "nodes": 170,
+    "edges": 461,
     "byType": {
       "root-doc": 4,
       "skill-index": 1,
@@ -9,18 +9,18 @@
       "ui-pattern": 82,
       "skill": 1,
       "wiki-index": 3,
-      "wiki-journal": 58,
-      "wiki-plan": 14,
+      "wiki-journal": 59,
+      "wiki-plan": 15,
       "wiki-topic": 4
     },
     "byEdgeType": {
       "catalogs": 82,
       "covers": 5,
-      "links-to": 156,
-      "plan": 14,
+      "links-to": 159,
+      "plan": 15,
       "references": 4,
       "see-also": 118,
-      "topic": 76
+      "topic": 78
     }
   },
   "nodes": [
@@ -1439,8 +1439,8 @@
       "prs": [],
       "issues": [],
       "githubRefs": [],
-      "bytes": 16996,
-      "degree": 64
+      "bytes": 17160,
+      "degree": 65
     },
     {
       "id": "wiki/journal/2026-07-23-close-consumer-catalog-gaps.md",
@@ -3145,6 +3145,30 @@
       "degree": 4
     },
     {
+      "id": "wiki/journal/2026-12-03-corepack-manifest-pin.md",
+      "label": "Provision the manifest's pnpm pin in GitHub Actions",
+      "type": "wiki-journal",
+      "dir": "wiki/journal",
+      "topics": [
+        "packaging-and-distribution"
+      ],
+      "aliases": [],
+      "prs": [],
+      "issues": [
+        "177"
+      ],
+      "githubRefs": [
+        {
+          "kind": "issue",
+          "repository": "jfusco/ui-design-brain",
+          "number": 177,
+          "url": "https://github.com/jfusco/ui-design-brain/issues/177"
+        }
+      ],
+      "bytes": 599,
+      "degree": 4
+    },
+    {
       "id": "wiki/journal/2026-12-03-scope-wiki-journal-evidence.md",
       "label": "Scope wiki evidence to its owning merge",
       "type": "wiki-journal",
@@ -3595,6 +3619,21 @@
       "degree": 3
     },
     {
+      "id": "wiki/plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md",
+      "label": "Provision the UI Design Brain manifest pin in CI",
+      "type": "wiki-plan",
+      "dir": "wiki/plans",
+      "topics": [
+        "packaging-and-distribution"
+      ],
+      "aliases": [],
+      "prs": [],
+      "issues": [],
+      "githubRefs": [],
+      "bytes": 391,
+      "degree": 3
+    },
+    {
       "id": "wiki/plans/INDEX.md",
       "label": "Plan Audit",
       "type": "wiki-index",
@@ -3740,8 +3779,8 @@
           "url": "https://github.com/jfusco/ui-design-brain/pull/105"
         }
       ],
-      "bytes": 5499,
-      "degree": 16
+      "bytes": 5680,
+      "degree": 17
     },
     {
       "id": "wiki/topics/agents-guidance.md",
@@ -4143,8 +4182,8 @@
           "url": "https://github.com/verndale/ui-design-brain/issues/47"
         }
       ],
-      "bytes": 10069,
-      "degree": 46
+      "bytes": 10204,
+      "degree": 49
     }
   ],
   "edges": [
@@ -5005,6 +5044,13 @@
     },
     {
       "source": "wiki/INDEX.md",
+      "target": "wiki/journal/2026-12-03-corepack-manifest-pin.md",
+      "type": "links-to",
+      "count": 1,
+      "anchors": []
+    },
+    {
+      "source": "wiki/INDEX.md",
       "target": "wiki/journal/2026-12-03-scope-wiki-journal-evidence.md",
       "type": "links-to",
       "count": 1,
@@ -5160,6 +5206,13 @@
     {
       "source": "wiki/plans/INDEX.md",
       "target": "wiki/plans/2026-11-08-harden-publisher-release-maintenance.md",
+      "type": "links-to",
+      "count": 1,
+      "anchors": []
+    },
+    {
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md",
       "type": "links-to",
       "count": 1,
       "anchors": []
@@ -5635,6 +5688,13 @@
     },
     {
       "source": "wiki/topics/packaging-and-distribution.md",
+      "target": "wiki/journal/2026-12-03-corepack-manifest-pin.md",
+      "type": "links-to",
+      "count": 1,
+      "anchors": []
+    },
+    {
+      "source": "wiki/topics/packaging-and-distribution.md",
       "target": "wiki/plans/2026-06-11-extract-ui-design-brain-into-published-npm-package-plan.md",
       "type": "links-to",
       "count": 1,
@@ -5743,6 +5803,11 @@
     {
       "source": "wiki/journal/2026-11-08-release-maintenance-policy.md",
       "target": "wiki/plans/2026-11-08-harden-publisher-release-maintenance.md",
+      "type": "plan"
+    },
+    {
+      "source": "wiki/journal/2026-12-03-corepack-manifest-pin.md",
+      "target": "wiki/plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md",
       "type": "plan"
     },
     {
@@ -6774,6 +6839,11 @@
       "type": "topic"
     },
     {
+      "source": "wiki/journal/2026-12-03-corepack-manifest-pin.md",
+      "target": "wiki/topics/packaging-and-distribution.md",
+      "type": "topic"
+    },
+    {
       "source": "wiki/journal/2026-12-03-scope-wiki-journal-evidence.md",
       "target": "wiki/topics/graph-wiki-subsystem.md",
       "type": "topic"
@@ -6850,6 +6920,11 @@
     },
     {
       "source": "wiki/plans/2026-11-08-harden-publisher-release-maintenance.md",
+      "target": "wiki/topics/packaging-and-distribution.md",
+      "type": "topic"
+    },
+    {
+      "source": "wiki/plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md",
       "target": "wiki/topics/packaging-and-distribution.md",
       "type": "topic"
     }

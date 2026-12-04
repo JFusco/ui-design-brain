@@ -31,6 +31,8 @@ Why this repo is the way it is: executed plans, decisions, and change history. R
 
 ## Journal
 
+- 2026-12-03 — [Provision the manifest's pnpm pin](journal/2026-12-03-corepack-manifest-pin.md) — Corepack uses the exact package.json pin for workflow setup.
+
 - 2026-12-03 — [Scope wiki evidence to its owning merge](journal/2026-12-03-scope-wiki-journal-evidence.md) — scope pending links to the merge’s changed journals.
 
 - 2026-11-08 — [Suppress maintenance releases per commit](journal/2026-11-08-release-maintenance-policy.md) — Per-commit suppression and explicit notification results.

@@ -16,7 +16,7 @@ Every agent plan executed for this repo, gathered from Claude plan stores and Co
 - **out-of-scope** — targets another repo/product.
 - **not-verified** — recovered by `pnpm wiki:find-plans --archive`; nobody has checked yet whether it shipped.
 
-Totals: 13 implemented · 1 partial (14 plans).
+Totals: 14 implemented · 1 partial (15 plans).
 
 ## Plans
 
@@ -36,3 +36,4 @@ Totals: 13 implemented · 1 partial (14 plans).
 | 2026-09-29 | [Standardize Git delivery in ui-design-brain](2026-09-29-standardize-git-delivery-in-ui-design-brain--02e08425b49a.md) | implemented | issue #67, [verndale/ui-design-brain PR #68](https://github.com/verndale/ui-design-brain/pull/68) | graph-wiki-subsystem, packaging-and-distribution |
 | 2026-11-02 | [Transfer UI Design Brain with its history intact](2026-11-02-transfer-ui-design-brain-with-its-history-intact.md) | implemented | https://github.com/verndale/ui-design-brain/issues/81, [JFusco/ui-design-brain PR #82](https://github.com/JFusco/ui-design-brain/pull/82), OIDC-only release v1.18.4 verified in [JFusco/ui-design-brain issue #83](https://github.com/JFusco/ui-design-brain/issues/83), [jfusco/ui-design-brain PR #85](https://github.com/jfusco/ui-design-brain/pull/85), wiki writers restored in [JFusco/ui-design-brain issue #84](https://github.com/JFusco/ui-design-brain/issues/84), [jfusco/ui-design-brain PR #87](https://github.com/jfusco/ui-design-brain/pull/87) | packaging-and-distribution |
 | 2026-11-08 | [Harden publisher release maintenance](2026-11-08-harden-publisher-release-maintenance.md) | implemented | scripts/semantic-release-analyzer.cjs, scripts/tests/release-policy.test.cjs, [jfusco/ui-design-brain PR #105](https://github.com/jfusco/ui-design-brain/pull/105) | packaging-and-distribution |
+| 2026-12-04 | [Provision the UI Design Brain manifest pin in CI](2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md) | implemented | — | packaging-and-distribution |
