@@ -36,6 +36,8 @@ How `ui-design-brain` became a standalone catalog and how consumers receive an e
 
 ## Decisions
 
+GitHub workflows provision the package.json pnpm version via Corepack. [Manifest pin](../journal/2026-12-03-corepack-manifest-pin.md)
+
 - 2026-11-08 — Suppress marked commits in the analyzer and notes, retain substantive release controls, and report notification delivery separately from publication ([journal](../journal/2026-11-08-release-maintenance-policy.md)).
 
 - 2026-11-05 — Adopted the shared Renovate `maintenance` preset for devDependencies and GitHub Actions on Mondays, with a Pin Courier App-identity commitlint exemption and `[skip release]` maintenance merges, because nothing else updated this repository's own dependencies ([issue #95](https://github.com/JFusco/ui-design-brain/issues/95), [journal](../journal/2026-11-05-adopt-renovate-maintenance.md)).
