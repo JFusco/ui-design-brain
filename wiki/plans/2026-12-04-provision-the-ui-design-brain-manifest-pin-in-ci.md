@@ -2,7 +2,8 @@
 status: implemented
 executed: 2026-12-04
 date: 2026-12-04
-evidence: []
+evidence:
+  - "jfusco/ui-design-brain PR #178 https://github.com/jfusco/ui-design-brain/pull/178 (merged 2026-12-04)"
 source_tool: file
 source: "../ui-corepack-plan.md"
 topics: [packaging-and-distribution]
