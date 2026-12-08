@@ -3217,11 +3217,19 @@
         "packaging-and-distribution"
       ],
       "aliases": [],
-      "prs": [],
+      "prs": [
+        "186"
+      ],
       "issues": [
         "184"
       ],
       "githubRefs": [
+        {
+          "kind": "pull-request",
+          "repository": "jfusco/ui-design-brain",
+          "number": 186,
+          "url": "https://github.com/jfusco/ui-design-brain/pull/186"
+        },
         {
           "kind": "issue",
           "repository": "jfusco/ui-design-brain",
@@ -3229,7 +3237,7 @@
           "url": "https://github.com/jfusco/ui-design-brain/issues/184"
         }
       ],
-      "bytes": 1345,
+      "bytes": 1388,
       "degree": 3
     },
     {
