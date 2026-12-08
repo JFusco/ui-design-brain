@@ -38,6 +38,8 @@ How `ui-design-brain` became a standalone catalog and how consumers receive an e
 
 GitHub workflows provision the package.json pnpm version via Corepack. [Manifest pin](../journal/2026-12-03-corepack-manifest-pin.md)
 
+- 2026-12-08 — A regression test discovers every pnpm workflow, including Release, and fails if any one provisions pnpm without `corepack install` or restores a hard-coded version ([JFusco/ui-design-brain issue #184](https://github.com/JFusco/ui-design-brain/issues/184), [journal](../journal/2026-12-08-guard-workflow-pnpm-provisioning.md)).
+
 - 2026-11-08 — Suppress marked commits in the analyzer and notes, retain substantive release controls, and report notification delivery separately from publication ([journal](../journal/2026-11-08-release-maintenance-policy.md)).
 
 - 2026-11-05 — Adopted the shared Renovate `maintenance` preset for devDependencies and GitHub Actions on Mondays, with a Pin Courier App-identity commitlint exemption and `[skip release]` maintenance merges, because nothing else updated this repository's own dependencies ([issue #95](https://github.com/JFusco/ui-design-brain/issues/95), [journal](../journal/2026-11-05-adopt-renovate-maintenance.md)).
