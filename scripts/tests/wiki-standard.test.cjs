@@ -404,13 +404,73 @@ test("writers enforce replay, pagination, bot auth, race guards, and review bran
   }
 });
 
-test("runtime and standalone Commitlint are pinned", () => {
-  const names = ["quality", "commitlint", "wiki-check", "wiki-sync", "wiki-issue-sync"];
-  for (const name of names) {
-    const source = read(`.github/workflows/${name}.yml`);
-    assert.match(source, /node-version: ["']24\.14\.0["']/);
-    assert.match(source, /corepack (?:prepare pnpm@11\.1\.1 --activate|enable && corepack install)/);
+const PNPM_WORKFLOWS = ["commitlint", "quality", "release", "wiki-check", "wiki-issue-sync", "wiki-sync"];
+const OBSOLETE_PNPM_PROVISIONING = [
+  /corepack\s+prepare/,
+  /corepack\s+use/,
+  /corepack\s+install\s+(?:-g|--global)/,
+  /pnpm@\d/,
+  /pnpm\/action-setup/,
+  /npm\s+(?:i|install|add)\b[^\n]*\bpnpm\b/,
+  /npx\s+[^\n]*\bpnpm@/,
+  /(?:^|\s)(?:PNPM_VERSION|pnpm-version|pnpm_version)\s*[:=]/m,
+];
+
+function pnpmProvisioningProblems(source) {
+  const problems = [];
+  const lines = source.split("\n");
+  const provision = lines.findIndex((line) => /^\s*run:\s*corepack enable && corepack install\s*$/.test(line));
+  const firstPnpm = lines.findIndex((line) => /(?:^|[\s"'`(|;&])pnpm\s/.test(line) && !/name:/.test(line));
+  if (provision === -1) problems.push("missing `corepack enable && corepack install`");
+  else if (firstPnpm !== -1 && firstPnpm < provision) problems.push("pnpm runs before Corepack provisioning");
+  for (const pattern of OBSOLETE_PNPM_PROVISIONING) {
+    if (pattern.test(source)) problems.push(`obsolete pnpm provisioning ${pattern}`);
   }
+  return problems;
+}
+
+test("every pnpm workflow provisions the manifest pin only through Corepack", () => {
+  const workflowDir = path.join(ROOT, ".github", "workflows");
+  const discovered = fs.readdirSync(workflowDir)
+    .filter((file) => /\.ya?ml$/.test(file))
+    .filter((file) => /\bpnpm\b/.test(fs.readFileSync(path.join(workflowDir, file), "utf8")))
+    .map((file) => file.replace(/\.ya?ml$/, ""))
+    .sort();
+  assert.deepEqual(discovered, PNPM_WORKFLOWS, "update PNPM_WORKFLOWS when a workflow starts or stops using pnpm");
+  for (const name of PNPM_WORKFLOWS) {
+    const source = read(`.github/workflows/${name}.yml`);
+    assert.match(source, /node-version: ["']24\.14\.0["']/, name);
+    assert.deepEqual(pnpmProvisioningProblems(source), [], name);
+  }
+  const pkg = JSON.parse(read("package.json"));
+  assert.match(pkg.packageManager, /^pnpm@\d+\.\d+\.\d+(?:\+sha\d+\.[0-9a-f]+)?$/);
+});
+
+test("the pnpm provisioning guard rejects obsolete hard-coded alternatives", () => {
+  const good = [
+    "      - name: Enable pnpm via Corepack",
+    "        run: corepack enable && corepack install",
+    "      - run: pnpm install --frozen-lockfile",
+  ].join("\n");
+  assert.deepEqual(pnpmProvisioningProblems(good), []);
+  const obsolete = [
+    "        run: corepack enable && corepack prepare pnpm@11.1.1 --activate",
+    "        run: corepack enable && corepack install && corepack prepare pnpm@11.1.1 --activate",
+    "        run: corepack enable && corepack install\n        run: corepack use pnpm@12.26.0",
+    "        run: corepack enable && corepack install\n        run: corepack install -g pnpm@12.26.0",
+    "        run: corepack enable && corepack install\n      - uses: pnpm/action-setup@v4",
+    "        run: corepack enable && corepack install\n        run: npm install -g pnpm@11.1.1",
+    "        run: corepack enable && corepack install\n        run: npx pnpm@11.1.1 install",
+    "        run: corepack enable && corepack install\n    env:\n      PNPM_VERSION: 11.1.1",
+  ];
+  for (const source of obsolete) {
+    assert.notDeepEqual(pnpmProvisioningProblems(`${source}\n      - run: pnpm install`), [], source);
+  }
+  assert.notDeepEqual(pnpmProvisioningProblems("      - run: pnpm install\n        run: corepack enable && corepack install"), []);
+  assert.notDeepEqual(pnpmProvisioningProblems("      - run: pnpm install"), []);
+});
+
+test("runtime and standalone Commitlint are pinned", () => {
   const commitlint = read(".github/workflows/commitlint.yml");
   assert.equal((commitlint.match(/pnpm run lint:commit/g) || []).length, 2);
   assert.match(commitlint, /pnpm run lint:pr/);

@@ -1,7 +1,7 @@
 {
   "counts": {
-    "nodes": 170,
-    "edges": 461,
+    "nodes": 171,
+    "edges": 464,
     "byType": {
       "root-doc": 4,
       "skill-index": 1,
@@ -9,18 +9,18 @@
       "ui-pattern": 82,
       "skill": 1,
       "wiki-index": 3,
-      "wiki-journal": 59,
+      "wiki-journal": 60,
       "wiki-plan": 15,
       "wiki-topic": 4
     },
     "byEdgeType": {
       "catalogs": 82,
       "covers": 5,
-      "links-to": 159,
+      "links-to": 161,
       "plan": 15,
       "references": 4,
       "see-also": 118,
-      "topic": 78
+      "topic": 79
     }
   },
   "nodes": [
@@ -1439,8 +1439,8 @@
       "prs": [],
       "issues": [],
       "githubRefs": [],
-      "bytes": 17160,
-      "degree": 65
+      "bytes": 17326,
+      "degree": 66
     },
     {
       "id": "wiki/journal/2026-07-23-close-consumer-catalog-gaps.md",
@@ -3209,6 +3209,30 @@
       "degree": 3
     },
     {
+      "id": "wiki/journal/2026-12-08-guard-workflow-pnpm-provisioning.md",
+      "label": "Guard every pnpm workflow against obsolete provisioning",
+      "type": "wiki-journal",
+      "dir": "wiki/journal",
+      "topics": [
+        "packaging-and-distribution"
+      ],
+      "aliases": [],
+      "prs": [],
+      "issues": [
+        "184"
+      ],
+      "githubRefs": [
+        {
+          "kind": "issue",
+          "repository": "jfusco/ui-design-brain",
+          "number": 184,
+          "url": "https://github.com/jfusco/ui-design-brain/issues/184"
+        }
+      ],
+      "bytes": 1345,
+      "degree": 3
+    },
+    {
       "id": "wiki/MECHANICS.md",
       "label": "Wiki Mechanics",
       "type": "wiki-index",
@@ -4121,6 +4145,7 @@
       ],
       "issues": [
         "84",
+        "184",
         "95",
         "89",
         "92",
@@ -4139,6 +4164,12 @@
           "repository": "jfusco/ui-design-brain",
           "number": 84,
           "url": "https://github.com/jfusco/ui-design-brain/issues/84"
+        },
+        {
+          "kind": "issue",
+          "repository": "jfusco/ui-design-brain",
+          "number": 184,
+          "url": "https://github.com/jfusco/ui-design-brain/issues/184"
         },
         {
           "kind": "issue",
@@ -4213,8 +4244,8 @@
           "url": "https://github.com/verndale/ui-design-brain/issues/47"
         }
       ],
-      "bytes": 10204,
-      "degree": 49
+      "bytes": 10550,
+      "degree": 51
     }
   ],
   "edges": [
@@ -5089,6 +5120,13 @@
     },
     {
       "source": "wiki/INDEX.md",
+      "target": "wiki/journal/2026-12-08-guard-workflow-pnpm-provisioning.md",
+      "type": "links-to",
+      "count": 1,
+      "anchors": []
+    },
+    {
+      "source": "wiki/INDEX.md",
       "target": "wiki/plans/INDEX.md",
       "type": "links-to",
       "count": 2,
@@ -5720,6 +5758,13 @@
     {
       "source": "wiki/topics/packaging-and-distribution.md",
       "target": "wiki/journal/2026-12-03-corepack-manifest-pin.md",
+      "type": "links-to",
+      "count": 1,
+      "anchors": []
+    },
+    {
+      "source": "wiki/topics/packaging-and-distribution.md",
+      "target": "wiki/journal/2026-12-08-guard-workflow-pnpm-provisioning.md",
       "type": "links-to",
       "count": 1,
       "anchors": []
@@ -6877,6 +6922,11 @@
     {
       "source": "wiki/journal/2026-12-03-scope-wiki-journal-evidence.md",
       "target": "wiki/topics/graph-wiki-subsystem.md",
+      "type": "topic"
+    },
+    {
+      "source": "wiki/journal/2026-12-08-guard-workflow-pnpm-provisioning.md",
+      "target": "wiki/topics/packaging-and-distribution.md",
       "type": "topic"
     },
     {
