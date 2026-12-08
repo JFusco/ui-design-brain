@@ -169,6 +169,51 @@ test("a lockfile merge preserves unrelated pending journal and plan evidence", a
   assert.ok(fs.readFileSync(plan, "utf8").includes(context.url));
 });
 
+test("every newly filled reference belongs to a journal the source merge changed", async (t) => {
+  const wiki = fs.mkdtempSync(path.join(os.tmpdir(), "brain-mixed-journal-"));
+  t.after(() => fs.rmSync(wiki, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(wiki, "journal"));
+  fs.mkdirSync(path.join(wiki, "plans"));
+  const owned = path.join(wiki, "journal", "owned.md");
+  const unrelated = path.join(wiki, "journal", "unrelated.md");
+  const plans = path.join(wiki, "plans", "INDEX.md");
+  const unrelatedPlan = path.join(wiki, "plans", "unrelated.md");
+  const unrelatedText = "---\npr: pending\nfollow_up_pr: pending\nissue: pending\nplan: plans/unrelated.md\n---\n# Unrelated\n";
+  const unrelatedPlanText = "---\nstatus: completed\nevidence: []\n---\n# Unrelated plan\n";
+  fs.writeFileSync(owned, "---\npr: pending\nissue: pending\nplan: plans/owned.md\n---\n# Owned\n");
+  fs.writeFileSync(unrelated, unrelatedText);
+  fs.writeFileSync(unrelatedPlan, unrelatedPlanText);
+  fs.writeFileSync(plans, [
+    "| 2026-12-01 | [Owned](owned.md) | completed | — | catalog |",
+    "| 2026-12-01 | [Unrelated](unrelated.md) | completed | — | catalog |",
+    "",
+  ].join("\n"));
+  const context = { schemaVersion: 1, repository: "jfusco/ui-design-brain", number: 200, title: "Owned change", body: "Closes #201", url: "https://github.com/jfusco/ui-design-brain/pull/200", changedPaths: ["pnpm-lock.yaml", "wiki/journal/owned.md"], commits: [] };
+  const assertScoped = (changes) => {
+    for (const change of changes.filter((c) => c.startsWith("filled") && c.includes("journal/"))) {
+      const journal = change.slice(change.indexOf("journal/"));
+      assert.ok(context.changedPaths.includes(`wiki/${journal}`), `${change} is outside the merge inventory`);
+    }
+    assert.ok(changes.every((c) => !c.includes("unrelated")), changes.join("; "));
+    assert.equal(fs.readFileSync(unrelated, "utf8"), unrelatedText);
+    assert.equal(fs.readFileSync(unrelatedPlan, "utf8"), unrelatedPlanText);
+    assert.match(fs.readFileSync(plans, "utf8"), /^\| 2026-12-01 \| \[Unrelated\]\(unrelated\.md\) \| completed \| — \| catalog \|$/m);
+  };
+
+  const first = await reconcileMerge(context, wiki);
+  assert.ok(first.changes.includes("filled pr in journal/owned.md"));
+  assertScoped(first.changes);
+  const bound = fs.readFileSync(owned, "utf8");
+  assert.match(bound, /^pr: https:\/\/github\.com\/jfusco\/ui-design-brain\/pull\/200$/m);
+  assert.match(bound, /^issue: https:\/\/github\.com\/jfusco\/ui-design-brain\/issues\/201$/m);
+  assert.match(fs.readFileSync(plans, "utf8"), /\[Owned\]\(owned\.md\) \| completed \| \[jfusco\/ui-design-brain PR #200\]/);
+
+  // Exact-PR replay with a different inventory still reaches only the journal that cites the PR.
+  const replay = await reconcileMerge({ ...context, body: "Closes #201 and #202", changedPaths: ["pnpm-lock.yaml"] }, wiki);
+  assert.deepEqual(replay.changes, ["reconciled closing issues in journal/owned.md"]);
+  assertScoped(replay.changes);
+});
+
 test("manual replay merges closing issues into a journal that already cites the PR", async (t) => {
   const wiki = fs.mkdtempSync(path.join(os.tmpdir(), "brain-prefilled-pr-"));
   t.after(() => fs.rmSync(wiki, { recursive: true, force: true }));
