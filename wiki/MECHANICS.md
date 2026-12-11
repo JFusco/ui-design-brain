@@ -14,10 +14,7 @@ Write-side protocol for the context wiki: when to capture, what to write, and th
 
 ## Capture trigger
 
-Capture when a substantive change is delivered to the working tree:
-
-- an executed plan (approved in plan mode, then implemented), or
-- a change to the pattern catalog (a pattern, the manifest, `index.md`, or `SKILL.md`), or the graph/wiki tooling, workflows, or hooks.
+Capture in the same delivery only when an executed plan (approved in plan mode, then implemented) is delivered to the working tree. Merge sync (`.github/workflows/wiki-sync.yml`) writes the journal entry for every other substantive merged pull request, so an ordinary delivery adds no journal entry by hand.
 
 Do not capture: typo fixes, formatting-only changes, dependency bumps, or CHANGELOG/version commits.
 
@@ -32,9 +29,9 @@ PR number and commit sha are usually unknown at delivery time (the maintainer co
 
 ## Automation
 
-Capture is backed by automation under `scripts/wiki/` — a safety net, not a replacement for authoring. When an agent does the work it still writes the entry directly (richer than any stub). The automation catches what a manual or out-of-session commit misses:
+Capture is backed by automation under `scripts/wiki/`. Merge sync writes the journal entry for ordinary merged work; after an executed plan the agent writes the entry directly (richer than any stub). The automation also catches what a manual or out-of-session commit misses:
 
-- **Merge sync** (`.github/workflows/wiki-sync.yml`): on PR merge, or a manual replay of an already-merged PR number, fetches title/body/files/commits with fully paginated GitHub calls, then reconciles that input into Markdown. It fills `pr: pending` or `follow_up_pr: pending` only in journals listed in that merge's changed-file inventory; an unrelated pending entry, and the plan it names, wait for their own merge. A replay of the exact PR also refreshes closing issues in any journal that already cites that PR URL. It retains the first closing issue in legacy `issue:`, and records every same- or cross-repo closing issue in additive `issues:`. For a substantive PR with no such entry, it writes a deterministic stub marked `draft: ai` (with `WIKI_AI=true`, its Why/What are discarded unless grounded in the real diff); appends a repo-qualified topic citation; and completes matching plan evidence. It stores no durable PR snapshot and lands as a one-click `bot/wiki-sync/<pr>` PR — never a direct push to main. Before accepting that PR, check that every newly filled `pr:` or `follow_up_pr:` is in a journal the source merge changed; `scripts/tests/wiki-standard.test.cjs` covers this scoping and exact-PR replay.
+- **Merge sync** (`.github/workflows/wiki-sync.yml`): on PR merge, or a manual replay of an already-merged PR number, fetches title/body/files/commits with fully paginated GitHub calls, then reconciles that input into Markdown. It fills `pr: pending` or `follow_up_pr: pending` only in journals listed in that merge's changed-file inventory; an unrelated pending entry, and the plan it names, wait for their own merge. A replay of the exact PR also refreshes closing issues in any journal that already cites that PR URL. It retains the first closing issue in legacy `issue:`, and records every same- or cross-repo closing issue in additive `issues:`. For a substantive PR with no such entry, it writes a deterministic stub marked `draft: ai` (with `WIKI_AI=true`, its Why/What are discarded unless grounded in the real diff); appends a repo-qualified topic citation; and completes matching plan evidence. It stores no durable PR snapshot and lands as a one-click `bot/wiki-sync/<pr>` PR — never a direct push to main. `Merge wiki PRs` (`.github/workflows/wiki-sync-merge.yml`) merges that PR once its checks pass; `scripts/tests/wiki-standard.test.cjs` checks that every newly filled `pr:` or `follow_up_pr:` is in a journal the source merge changed, including exact-PR replay.
 - **Pre-commit lifecycle** (`.husky/pre-commit`): staged JavaScript linting blocks first; the wiki reminder is advisory; the graph rebuild/staging step runs only when graph inputs have no unstaged changes and fails open. `pnpm graph:check` is the blocking, check-only CI backstop.
 - **Monday issue sync** (`.github/workflows/wiki-issue-sync.yml`): runs at 11:30 UTC, caches lookups by repository and number, checks every issue cited on an Open threads line, and adds ` — closed` only after all of them are confirmed closed. A failed lookup leaves the line unchanged; a confirmed open issue removes the tool's clean trailing annotation.
 
