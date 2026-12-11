@@ -1,7 +1,7 @@
 {
   "counts": {
-    "nodes": 171,
-    "edges": 464,
+    "nodes": 172,
+    "edges": 465,
     "byType": {
       "root-doc": 4,
       "skill-index": 1,
@@ -9,7 +9,7 @@
       "ui-pattern": 82,
       "skill": 1,
       "wiki-index": 3,
-      "wiki-journal": 60,
+      "wiki-journal": 61,
       "wiki-plan": 15,
       "wiki-topic": 4
     },
@@ -20,7 +20,7 @@
       "plan": 15,
       "references": 4,
       "see-also": 118,
-      "topic": 79
+      "topic": 80
     }
   },
   "nodes": [
@@ -1439,7 +1439,7 @@
       "prs": [],
       "issues": [],
       "githubRefs": [],
-      "bytes": 17326,
+      "bytes": 17474,
       "degree": 66
     },
     {
@@ -3233,6 +3233,38 @@
       "degree": 3
     },
     {
+      "id": "wiki/journal/2026-12-11-ci-wiki-auto-merge-wiki-prs-skip-release.md",
+      "label": "ci(wiki): auto-merge wiki PRs [skip release]",
+      "type": "wiki-journal",
+      "dir": "wiki/journal",
+      "topics": [
+        "graph-wiki-subsystem"
+      ],
+      "aliases": [],
+      "prs": [
+        "190"
+      ],
+      "issues": [
+        "189"
+      ],
+      "githubRefs": [
+        {
+          "kind": "pull-request",
+          "repository": "jfusco/ui-design-brain",
+          "number": 190,
+          "url": "https://github.com/jfusco/ui-design-brain/pull/190"
+        },
+        {
+          "kind": "issue",
+          "repository": "jfusco/ui-design-brain",
+          "number": 189,
+          "url": "https://github.com/jfusco/ui-design-brain/issues/189"
+        }
+      ],
+      "bytes": 608,
+      "degree": 1
+    },
+    {
       "id": "wiki/MECHANICS.md",
       "label": "Wiki Mechanics",
       "type": "wiki-index",
@@ -3905,6 +3937,7 @@
         "plan capture"
       ],
       "prs": [
+        "190",
         "178",
         "172",
         "108",
@@ -3939,6 +3972,12 @@
         "8"
       ],
       "githubRefs": [
+        {
+          "kind": "pull-request",
+          "repository": "jfusco/ui-design-brain",
+          "number": 190,
+          "url": "https://github.com/jfusco/ui-design-brain/pull/190"
+        },
         {
           "kind": "pull-request",
           "repository": "jfusco/ui-design-brain",
@@ -4120,8 +4159,8 @@
           "url": "https://github.com/verndale/ui-design-brain/issues/8"
         }
       ],
-      "bytes": 9714,
-      "degree": 26
+      "bytes": 9863,
+      "degree": 27
     },
     {
       "id": "wiki/topics/packaging-and-distribution.md",
@@ -6927,6 +6966,11 @@
     {
       "source": "wiki/journal/2026-12-08-guard-workflow-pnpm-provisioning.md",
       "target": "wiki/topics/packaging-and-distribution.md",
+      "type": "topic"
+    },
+    {
+      "source": "wiki/journal/2026-12-11-ci-wiki-auto-merge-wiki-prs-skip-release.md",
+      "target": "wiki/topics/graph-wiki-subsystem.md",
       "type": "topic"
     },
     {
