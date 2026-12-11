@@ -31,6 +31,7 @@ Why this repo is the way it is: executed plans, decisions, and change history. R
 
 ## Journal
 
+- 2026-12-11 — [ci(wiki): auto-merge wiki PRs [skip release]](journal/2026-12-11-ci-wiki-auto-merge-wiki-prs-skip-release.md) — stub, needs Why
 - 2026-12-08 — [Guard pnpm workflow provisioning](journal/2026-12-08-guard-workflow-pnpm-provisioning.md) — every pnpm workflow must use Corepack's manifest pin.
 - 2026-12-03 — [Provision the manifest's pnpm pin](journal/2026-12-03-corepack-manifest-pin.md) — Corepack uses the exact package.json pin for workflow setup.
 
