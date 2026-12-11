@@ -65,7 +65,7 @@ The repo carries a deterministic **knowledge graph** — over the manifest, patt
 - **Query GitHub evidence unambiguously:** use a full URL, `owner/repo PR #123`, `owner/repo issue #123`, or `owner/repo#123`. Never query a bare `#123`; evidence resolves to the existing page that cites it, not a live GitHub node.
 - **Generated wiring map:** [`wiki/connections.md`](wiki/connections.md) routes catalog membership, pattern references, skill references, and wiki relations. Open only the section named by the itinerary; `pnpm graph:build` rebuilds it and `pnpm run wiki:check` verifies it.
 
-Capturing history is part of a substantive change: follow `wiki/MECHANICS.md` (journal entry + archived plan + topic Decisions). Executed plans are archived with `pnpm wiki:archive-plan`; merge and issue workflows reconcile repo-qualified citations into Markdown and graph nodes derive offline `githubRefs` from them. Slack ingestion is intentionally **not** part of this subsystem.
+Merge sync writes the journal entry for every merged pull request with a substantive change; after executing a plan, follow `wiki/MECHANICS.md` (journal entry + archived plan + topic Decisions) in the same delivery. Executed plans are archived with `pnpm wiki:archive-plan`; merge and issue workflows reconcile repo-qualified citations into Markdown and graph nodes derive offline `githubRefs` from them. Slack ingestion is intentionally **not** part of this subsystem.
 
 ## Git delivery and release
 

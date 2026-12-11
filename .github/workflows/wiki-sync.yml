@@ -133,7 +133,7 @@ jobs:
           BASE_BRANCH: ${{ steps.context.outputs.base_branch }}
           BOT_BRANCH: ${{ steps.sync.outputs.branch }}
         run: |
-          title="docs(wiki): reconcile merged PR #${PR_NUMBER}"
+          title="docs(wiki): reconcile PR #${PR_NUMBER}"
           body="Automated, reviewable wiki reconciliation for merged PR #${PR_NUMBER}."
           open="$(gh pr list --base "$BASE_BRANCH" --head "$BOT_BRANCH" --state open --limit 100 --json number --jq 'sort_by(.number) | last | .number // empty')"
           closed="$(gh pr list --base "$BASE_BRANCH" --head "$BOT_BRANCH" --state closed --limit 100 --json number,mergedAt --jq 'map(select(.mergedAt == null)) | sort_by(.number) | last | .number // empty')"
