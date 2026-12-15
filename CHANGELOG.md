@@ -1,3 +1,10 @@
+## [1.18.12](https://github.com/JFusco/ui-design-brain/compare/v1.18.11...v1.18.12) (2026-12-15)
+
+### Bug Fixes
+
+* **release:** coordinate npm and automated merges ([6ca15a7](https://github.com/JFusco/ui-design-brain/commit/6ca15a7098cd5634894381f2250b0785c16ba5a6))
+* **release:** verify the queued successor ([ad9565b](https://github.com/JFusco/ui-design-brain/commit/ad9565bfc4c125bdfdb11b9f1098e39c42fcc937))
+
 ## [1.18.11](https://github.com/JFusco/ui-design-brain/compare/v1.18.10...v1.18.11) (2026-12-08)
 
 ## [1.18.10](https://github.com/JFusco/ui-design-brain/compare/v1.18.9...v1.18.10) (2026-12-03)
