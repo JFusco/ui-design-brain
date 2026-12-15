@@ -4,6 +4,7 @@ executed: 2026-12-14
 date: 2026-12-14
 evidence:
   - "scripts/release/wait-for-attestation.cjs"
+  - "jfusco/ui-design-brain PR #201 https://github.com/jfusco/ui-design-brain/pull/201 (merged 2026-12-15)"
 source_tool: codex
 source: "../provenance-3.md"
 topics: [packaging-and-distribution]

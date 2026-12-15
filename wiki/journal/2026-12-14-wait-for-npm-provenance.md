@@ -1,9 +1,10 @@
 ---
 topics: [packaging-and-distribution]
 date: 2026-12-14
-pr: pending
+pr: https://github.com/jfusco/ui-design-brain/pull/201
 plan: plans/2026-12-14-wait-for-delayed-npm-provenance--a98051d164e0.md
 issue: https://github.com/JFusco/ui-design-brain/issues/199
+issues: ["https://github.com/jfusco/ui-design-brain/issues/199"]
 ---
 # Wait for delayed npm provenance
 
