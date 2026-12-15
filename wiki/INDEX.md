@@ -31,6 +31,8 @@ Why this repo is the way it is: executed plans, decisions, and change history. R
 
 ## Journal
 
+- 2026-12-14 — [Wait for delayed npm provenance](journal/2026-12-14-wait-for-npm-provenance.md) — keep notification tied to the signed original package.
+
 - 2026-12-14 — [Coordinate npm releases](journal/2026-12-14-coordinate-npm-releases.md) — publish the tested revision once and verify notification separately.
 
 - 2026-12-11 — [ci(wiki): auto-merge wiki PRs [skip release]](journal/2026-12-11-ci-wiki-auto-merge-wiki-prs-skip-release.md) — stub, needs Why
