@@ -1,0 +1,3 @@
+overrides:
+  # Move the affected 10.x dependency paths to the first fix for GHSA-c859-jr93-m5j4.
+  minimatch@10: 11.0.8
