@@ -2,8 +2,9 @@
 date: 2026-12-14
 topics: [packaging-and-distribution]
 plan: plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md
-pr: pending
+pr: https://github.com/jfusco/ui-design-brain/pull/197
 issue: https://github.com/JFusco/ui-design-brain/issues/196
+issues: ["https://github.com/jfusco/ui-design-brain/issues/196"]
 ---
 # Coordinate npm releases with automated merges
 

@@ -20,6 +20,7 @@ The deterministic knowledge graph + Sigma.js viewer and the context wiki (journa
 
 ## Decisions
 
+- 2026-12-15 — fix(release): coordinate npm and automated merges ([jfusco/ui-design-brain PR #197](https://github.com/jfusco/ui-design-brain/pull/197))
 - 2026-12-11 — ci(wiki): auto-merge wiki PRs [skip release] ([jfusco/ui-design-brain PR #190](https://github.com/jfusco/ui-design-brain/pull/190))
 - 2026-12-04 — chore(ci): provision pinned pnpm [skip release] ([jfusco/ui-design-brain PR #178](https://github.com/jfusco/ui-design-brain/pull/178))
 - 2026-12-03 — fix(wiki): scope pending journal evidence ([jfusco/ui-design-brain PR #172](https://github.com/jfusco/ui-design-brain/pull/172))
