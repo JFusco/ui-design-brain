@@ -1,4 +1,5 @@
 name: Release
+run-name: Release Quality ${{ github.event.workflow_run.id }}.${{ github.event.workflow_run.run_attempt }} ${{ github.event.workflow_run.head_sha }}
 
 on:
   workflow_run:
@@ -8,6 +9,7 @@ on:
 permissions:
   contents: write
   id-token: write
+  actions: read
 
 concurrency:
   group: npm-main-writers
@@ -108,16 +110,11 @@ jobs:
           git fetch --no-tags origin main
           latest="$(git rev-parse origin/main)"
           if [ "$latest" = "$QUALITY_HEAD_SHA" ]; then exit 0; fi
-          git merge-base --is-ancestor "$QUALITY_HEAD_SHA" "$latest" || {
-            echo 'main no longer descends from the tested revision.' >&2; exit 1;
-          }
-          while IFS= read -r path; do
-            case "$path" in
-              wiki/*|scripts/graph/data/graph.json) ;;
-              *) echo "Untested main change blocks release: $path" >&2; exit 1 ;;
-            esac
-          done < <(git diff --no-renames --name-only "$QUALITY_HEAD_SHA" "$latest")
-          node -e "require('./scripts/release/coordinate.cjs').checkRange(process.env.QUALITY_HEAD_SHA, process.argv[1], true)" "$latest"
+          # Keep the tested tree when main contains substantive changes. The
+          # admission step may then verify a pending release for that revision.
+          if ! node -e "require('./scripts/release/coordinate.cjs').checkRange(process.env.QUALITY_HEAD_SHA, process.argv[1], true)" "$latest"; then
+            exit 0
+          fi
           git checkout --detach "$latest"
 
       - name: Record pre-release revision

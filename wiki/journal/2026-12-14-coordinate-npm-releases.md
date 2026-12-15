@@ -25,3 +25,5 @@ The `npm-main-writers` queue serializes release and wiki merge jobs. The Quality
 ## Follow-ups
 
 Check the next qualifying release and notification separately. A missing `npm-release-v1` record or incomplete publication requires the maintainer to check GitHub, npm and provenance within 15 minutes. Leave tags and published versions intact. If evidence conflicts, pause merges and reconcile completed effects before reverting the coordination change.
+
+When main advances before publication, a stale job may return `waiting` only after identifying one pending Release for the new commit and rereading its identity. The job relinquishes its queue slot immediately. Follow the recorded run within 15 minutes and verify the package or analyzer decision. A cancellation or missing successor reopens the original release obligation.

@@ -3293,7 +3293,7 @@
           "url": "https://github.com/jfusco/ui-design-brain/issues/196"
         }
       ],
-      "bytes": 1454,
+      "bytes": 1830,
       "degree": 4
     },
     {
@@ -4330,7 +4330,7 @@
           "url": "https://github.com/verndale/ui-design-brain/issues/47"
         }
       ],
-      "bytes": 10834,
+      "bytes": 11345,
       "degree": 55
     }
   ],
@@ -5873,7 +5873,7 @@
       "source": "wiki/topics/packaging-and-distribution.md",
       "target": "wiki/journal/2026-12-14-coordinate-npm-releases.md",
       "type": "links-to",
-      "count": 1,
+      "count": 2,
       "anchors": []
     },
     {
