@@ -21,6 +21,7 @@ Part of the [connections map](../connections.md), generated from the knowledge g
 - [Verify the personal repository transfer](../../wiki/journal/2026-11-03-verify-personal-transfer.md) → [Transfer UI Design Brain with its history intact](../../wiki/plans/2026-11-02-transfer-ui-design-brain-with-its-history-intact.md)
 - [Suppress maintenance releases per commit](../../wiki/journal/2026-11-08-release-maintenance-policy.md) → [Harden publisher release maintenance](../../wiki/plans/2026-11-08-harden-publisher-release-maintenance.md)
 - [Provision the manifest's pnpm pin in GitHub Actions](../../wiki/journal/2026-12-03-corepack-manifest-pin.md) → [Provision the UI Design Brain manifest pin in CI](../../wiki/plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md)
+- [Coordinate npm releases with automated merges](../../wiki/journal/2026-12-14-coordinate-npm-releases.md) → [Coordinate npm releases with automated merges](../../wiki/plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md)
 
 ## Page → topic
 
@@ -88,6 +89,7 @@ Part of the [connections map](../connections.md), generated from the knowledge g
 - [Scope wiki evidence to its owning merge](../../wiki/journal/2026-12-03-scope-wiki-journal-evidence.md) → [Knowledge graph & context wiki — Design History](../../wiki/topics/graph-wiki-subsystem.md)
 - [Guard every pnpm workflow against obsolete provisioning](../../wiki/journal/2026-12-08-guard-workflow-pnpm-provisioning.md) → [Packaging & distribution — Design History](../../wiki/topics/packaging-and-distribution.md)
 - [ci(wiki): auto-merge wiki PRs skip release](../../wiki/journal/2026-12-11-ci-wiki-auto-merge-wiki-prs-skip-release.md) → [Knowledge graph & context wiki — Design History](../../wiki/topics/graph-wiki-subsystem.md)
+- [Coordinate npm releases with automated merges](../../wiki/journal/2026-12-14-coordinate-npm-releases.md) → [Packaging & distribution — Design History](../../wiki/topics/packaging-and-distribution.md)
 - [Plan: Extract @verndale/ui-design-brain into its own published repo](../../wiki/plans/2026-06-11-extract-ui-design-brain-into-published-npm-package-plan.md) → [Packaging & distribution — Design History](../../wiki/topics/packaging-and-distribution.md)
 - [Plan: Finalize ui-design-brain extraction (vendor-only, npm + sync)](../../wiki/plans/2026-06-11-finalize-ui-design-brain-npm-package-vendoring.md) → [Packaging & distribution — Design History](../../wiki/topics/packaging-and-distribution.md)
 - [Plan: De-duplicate ui-design-brain via the skills CLI (vercel-labs/skills)](../../wiki/plans/2026-06-12-dedupe-ui-design-brain-via-skills-cli-plan.md) → [Packaging & distribution — Design History](../../wiki/topics/packaging-and-distribution.md)
@@ -104,6 +106,7 @@ Part of the [connections map](../connections.md), generated from the knowledge g
 - [Transfer UI Design Brain with its history intact](../../wiki/plans/2026-11-02-transfer-ui-design-brain-with-its-history-intact.md) → [Packaging & distribution — Design History](../../wiki/topics/packaging-and-distribution.md)
 - [Harden publisher release maintenance](../../wiki/plans/2026-11-08-harden-publisher-release-maintenance.md) → [Packaging & distribution — Design History](../../wiki/topics/packaging-and-distribution.md)
 - [Provision the UI Design Brain manifest pin in CI](../../wiki/plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md) → [Packaging & distribution — Design History](../../wiki/topics/packaging-and-distribution.md)
+- [Coordinate npm releases with automated merges](../../wiki/plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md) → [Packaging & distribution — Design History](../../wiki/topics/packaging-and-distribution.md)
 
 ## Cross-area links (seams)
 

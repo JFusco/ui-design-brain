@@ -84,7 +84,8 @@
     "lint-staged": "17.7.0",
     "semantic-release": "25.0.9",
     "@commitlint/cli": "20.5.3",
-    "@commitlint/config-conventional": "20.5.3"
+    "@commitlint/config-conventional": "20.5.3",
+    "sigstore": "4.1.1"
   },
   "lint-staged": {
     "*.{js,cjs,mjs}": "eslint --fix --max-warnings=0 --no-warn-ignored"
