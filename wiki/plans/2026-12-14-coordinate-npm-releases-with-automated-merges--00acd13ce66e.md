@@ -4,6 +4,7 @@ executed: 2026-12-14
 date: 2026-12-14
 evidence:
   - "scripts/release/coordinate.cjs"
+  - "jfusco/ui-design-brain PR #197 https://github.com/jfusco/ui-design-brain/pull/197 (merged 2026-12-15)"
 source_tool: codex
 source: "../ui-release-consistency.md"
 topics: [packaging-and-distribution]
