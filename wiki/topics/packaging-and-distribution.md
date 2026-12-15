@@ -36,6 +36,10 @@ How `ui-design-brain` became a standalone catalog and how consumers receive an e
 
 ## Decisions
 
+- 2026-12-14 — When main advances before publication, a stale job may return `waiting` only after identifying one pending Release for the new commit and rereading its identity. The job relinquishes its queue slot immediately. Follow the recorded run within 15 minutes and verify the package or analyzer decision. A cancellation or missing successor reopens the original release obligation. The matching main push must have passed Quality. See the [journal](../journal/2026-12-14-coordinate-npm-releases.md).
+
+- 2026-12-14 — Serialize release and wiki merges while preserving the tested Quality revision and signed publication evidence ([journal](../journal/2026-12-14-coordinate-npm-releases.md), [plan](../plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md)).
+
 GitHub workflows provision the package.json pnpm version via Corepack. [Manifest pin](../journal/2026-12-03-corepack-manifest-pin.md)
 
 - 2026-12-08 — A regression test discovers every pnpm workflow, including Release, and fails if any one provisions pnpm without `corepack install` or restores a hard-coded version ([JFusco/ui-design-brain issue #184](https://github.com/JFusco/ui-design-brain/issues/184), [journal](../journal/2026-12-08-guard-workflow-pnpm-provisioning.md)).

@@ -1,4 +1,5 @@
 name: Release
+run-name: Release Quality ${{ github.event.workflow_run.id }}.${{ github.event.workflow_run.run_attempt }} ${{ github.event.workflow_run.head_sha }}
 
 on:
   workflow_run:
@@ -8,10 +9,12 @@ on:
 permissions:
   contents: write
   id-token: write
+  actions: read
 
 concurrency:
-  group: ui-design-brain-release
+  group: npm-main-writers
   cancel-in-progress: false
+  queue: max
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -22,11 +25,15 @@ jobs:
       github.repository == 'JFusco/ui-design-brain' &&
       github.event.repository.private == false &&
       vars.NPM_RELEASE_ENABLED == 'true' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
     steps:
+      - name: Start release observation
+        run: echo "STARTED=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
+
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -49,7 +56,7 @@ jobs:
               wiki/*|scripts/graph/data/graph.json) ;;
               *) substantive=true ;;
             esac
-          done < <(git diff --name-only "${QUALITY_HEAD_SHA}^1" "$QUALITY_HEAD_SHA")
+          done < <(git diff --no-renames --name-only "${QUALITY_HEAD_SHA}^1" "$QUALITY_HEAD_SHA")
           echo "substantive=$substantive" >> "$GITHUB_OUTPUT"
           if [ "$substantive" != true ]; then
             echo 'Wiki-only revisions are ineligible for release.' >> "$GITHUB_STEP_SUMMARY"
@@ -103,15 +110,11 @@ jobs:
           git fetch --no-tags origin main
           latest="$(git rev-parse origin/main)"
           if [ "$latest" = "$QUALITY_HEAD_SHA" ]; then exit 0; fi
-          git merge-base --is-ancestor "$QUALITY_HEAD_SHA" "$latest" || {
-            echo 'main no longer descends from the tested revision.' >&2; exit 1;
-          }
-          while IFS= read -r path; do
-            case "$path" in
-              wiki/*|scripts/graph/data/graph.json) ;;
-              *) echo "Untested main change blocks release: $path" >&2; exit 1 ;;
-            esac
-          done < <(git diff --name-only "$QUALITY_HEAD_SHA" "$latest")
+          # Keep the tested tree when main contains substantive changes. The
+          # admission step may then verify a pending release for that revision.
+          if ! node -e "require('./scripts/release/coordinate.cjs').checkRange(process.env.QUALITY_HEAD_SHA, process.argv[1], true)" "$latest"; then
+            exit 0
+          fi
           git checkout --detach "$latest"
 
       - name: Record pre-release revision
@@ -119,16 +122,26 @@ jobs:
         if: steps.scope.outputs.substantive == 'true'
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Publish, tag, changelog, and GitHub release
+      - name: Verify the base and prior publication
+        id: admission
         if: steps.scope.outputs.substantive == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          node scripts/release/coordinate.cjs admit
+          echo "RELEASE_ANALYSIS=$RUNNER_TEMP/analysis.json" >> "$GITHUB_ENV"
+
+      - name: Publish, tag, changelog, and GitHub release
+        if: steps.admission.outputs.authorized == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           HUSKY: '0'
         run: pnpm exec semantic-release
 
       - name: Detect a published release
-        id: released
-        if: steps.scope.outputs.substantive == 'true'
+        id: candidate
+        if: always() && steps.admission.outputs.authorized == 'true'
         env:
           BEFORE_SHA: ${{ steps.before.outputs.sha }}
         run: |
@@ -137,10 +150,18 @@ jobs:
 
       - name: Wait for the release on the npm registry
         id: registry
-        if: steps.released.outputs.published == 'true'
+        if: always() && steps.candidate.outputs.published == 'true'
         timeout-minutes: 12
         continue-on-error: true
         run: node scripts/registry-readiness.cjs
+
+      - name: Verify publication or analyzer decision
+        id: released
+        if: always() && steps.admission.outputs.authorized == 'true'
+        env:
+          BEFORE_SHA: ${{ steps.before.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release/coordinate.cjs confirm
 
       - name: Mint Pin Courier token
         id: courier
@@ -170,3 +191,15 @@ jobs:
           TOKEN_OUTCOME: ${{ steps.courier.outcome }}
           NOTIFY_OUTCOME: ${{ steps.notify.outcome }}
         run: node scripts/release-notification-summary.cjs
+
+      - name: Record the release outcome
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          BEFORE_SHA: ${{ steps.before.outputs.sha }}
+          REGISTRY_OUTCOME: ${{ steps.registry.outcome }}
+          TOKEN_OUTCOME: ${{ steps.courier.outcome }}
+          NOTIFY_OUTCOME: ${{ steps.notify.outcome }}
+          SUBSTANTIVE: ${{ steps.scope.outputs.substantive }}
+        run: node scripts/release/report.cjs

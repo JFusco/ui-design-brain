@@ -1,7 +1,7 @@
 {
   "counts": {
-    "nodes": 172,
-    "edges": 465,
+    "nodes": 174,
+    "edges": 472,
     "byType": {
       "root-doc": 4,
       "skill-index": 1,
@@ -9,18 +9,18 @@
       "ui-pattern": 82,
       "skill": 1,
       "wiki-index": 3,
-      "wiki-journal": 61,
-      "wiki-plan": 15,
+      "wiki-journal": 62,
+      "wiki-plan": 16,
       "wiki-topic": 4
     },
     "byEdgeType": {
       "catalogs": 82,
       "covers": 5,
-      "links-to": 161,
-      "plan": 15,
+      "links-to": 165,
+      "plan": 16,
       "references": 4,
       "see-also": 118,
-      "topic": 80
+      "topic": 82
     }
   },
   "nodes": [
@@ -1439,8 +1439,8 @@
       "prs": [],
       "issues": [],
       "githubRefs": [],
-      "bytes": 17474,
-      "degree": 66
+      "bytes": 17638,
+      "degree": 67
     },
     {
       "id": "wiki/journal/2026-07-23-close-consumer-catalog-gaps.md",
@@ -3273,6 +3273,30 @@
       "degree": 1
     },
     {
+      "id": "wiki/journal/2026-12-14-coordinate-npm-releases.md",
+      "label": "Coordinate npm releases with automated merges",
+      "type": "wiki-journal",
+      "dir": "wiki/journal",
+      "topics": [
+        "packaging-and-distribution"
+      ],
+      "aliases": [],
+      "prs": [],
+      "issues": [
+        "196"
+      ],
+      "githubRefs": [
+        {
+          "kind": "issue",
+          "repository": "jfusco/ui-design-brain",
+          "number": 196,
+          "url": "https://github.com/jfusco/ui-design-brain/issues/196"
+        }
+      ],
+      "bytes": 1830,
+      "degree": 4
+    },
+    {
       "id": "wiki/MECHANICS.md",
       "label": "Wiki Mechanics",
       "type": "wiki-index",
@@ -3715,6 +3739,21 @@
       "degree": 3
     },
     {
+      "id": "wiki/plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md",
+      "label": "Coordinate npm releases with automated merges",
+      "type": "wiki-plan",
+      "dir": "wiki/plans",
+      "topics": [
+        "packaging-and-distribution"
+      ],
+      "aliases": [],
+      "prs": [],
+      "issues": [],
+      "githubRefs": [],
+      "bytes": 580,
+      "degree": 4
+    },
+    {
       "id": "wiki/plans/INDEX.md",
       "label": "Plan Audit",
       "type": "wiki-index",
@@ -3867,8 +3906,8 @@
           "url": "https://github.com/jfusco/ui-design-brain/pull/178"
         }
       ],
-      "bytes": 5761,
-      "degree": 17
+      "bytes": 5977,
+      "degree": 18
     },
     {
       "id": "wiki/topics/agents-guidance.md",
@@ -4291,8 +4330,8 @@
           "url": "https://github.com/verndale/ui-design-brain/issues/47"
         }
       ],
-      "bytes": 10550,
-      "degree": 51
+      "bytes": 11345,
+      "degree": 55
     }
   ],
   "edges": [
@@ -5174,6 +5213,13 @@
     },
     {
       "source": "wiki/INDEX.md",
+      "target": "wiki/journal/2026-12-14-coordinate-npm-releases.md",
+      "type": "links-to",
+      "count": 1,
+      "anchors": []
+    },
+    {
+      "source": "wiki/INDEX.md",
       "target": "wiki/plans/INDEX.md",
       "type": "links-to",
       "count": 2,
@@ -5329,6 +5375,13 @@
     {
       "source": "wiki/plans/INDEX.md",
       "target": "wiki/plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md",
+      "type": "links-to",
+      "count": 1,
+      "anchors": []
+    },
+    {
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md",
       "type": "links-to",
       "count": 1,
       "anchors": []
@@ -5818,6 +5871,13 @@
     },
     {
       "source": "wiki/topics/packaging-and-distribution.md",
+      "target": "wiki/journal/2026-12-14-coordinate-npm-releases.md",
+      "type": "links-to",
+      "count": 2,
+      "anchors": []
+    },
+    {
+      "source": "wiki/topics/packaging-and-distribution.md",
       "target": "wiki/plans/2026-06-11-extract-ui-design-brain-into-published-npm-package-plan.md",
       "type": "links-to",
       "count": 1,
@@ -5854,6 +5914,13 @@
     {
       "source": "wiki/topics/packaging-and-distribution.md",
       "target": "wiki/plans/2026-11-02-transfer-ui-design-brain-with-its-history-intact.md",
+      "type": "links-to",
+      "count": 1,
+      "anchors": []
+    },
+    {
+      "source": "wiki/topics/packaging-and-distribution.md",
+      "target": "wiki/plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md",
       "type": "links-to",
       "count": 1,
       "anchors": []
@@ -5931,6 +5998,11 @@
     {
       "source": "wiki/journal/2026-12-03-corepack-manifest-pin.md",
       "target": "wiki/plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md",
+      "type": "plan"
+    },
+    {
+      "source": "wiki/journal/2026-12-14-coordinate-npm-releases.md",
+      "target": "wiki/plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md",
       "type": "plan"
     },
     {
@@ -6982,6 +7054,11 @@
       "type": "topic"
     },
     {
+      "source": "wiki/journal/2026-12-14-coordinate-npm-releases.md",
+      "target": "wiki/topics/packaging-and-distribution.md",
+      "type": "topic"
+    },
+    {
       "source": "wiki/plans/2026-06-11-extract-ui-design-brain-into-published-npm-package-plan.md",
       "target": "wiki/topics/packaging-and-distribution.md",
       "type": "topic"
@@ -7058,6 +7135,11 @@
     },
     {
       "source": "wiki/plans/2026-12-04-provision-the-ui-design-brain-manifest-pin-in-ci.md",
+      "target": "wiki/topics/packaging-and-distribution.md",
+      "type": "topic"
+    },
+    {
+      "source": "wiki/plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md",
       "target": "wiki/topics/packaging-and-distribution.md",
       "type": "topic"
     }
