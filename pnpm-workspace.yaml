@@ -1,0 +1,6 @@
+# GHSA-qxr8-q827-836c (Dependabot alert 70): glob >=13.0.5 <=14.0.5 lacks the
+# braceExpandMax limit on `ignore` patterns. cacache@20 (via sigstore@4 >
+# make-fetch-happen@15) still declares glob ^13, and the parent releases that
+# move to glob ^14 require Node ^24.15.0, above this repository's pinned 24.14.0.
+overrides:
+  'glob@>=13.0.5 <14.0.6': ^14.0.6
