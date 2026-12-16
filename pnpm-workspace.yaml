@@ -1,0 +1,3 @@
+overrides:
+  # Move the affected 13.x dependency path (sigstore > make-fetch-happen > cacache) to the first fix for GHSA-c6wh-w8c3-cv3g.
+  glob@13: 14.0.6
