@@ -1,3 +1,9 @@
+## [1.18.13](https://github.com/JFusco/ui-design-brain/compare/v1.18.12...v1.18.13) (2026-12-15)
+
+### Bug Fixes
+
+* **release:** wait for npm provenance ([4b2e712](https://github.com/JFusco/ui-design-brain/commit/4b2e712e1e1b1dc0628ceb12fb81f676868fa7e2))
+
 ## [1.18.12](https://github.com/JFusco/ui-design-brain/compare/v1.18.11...v1.18.12) (2026-12-15)
 
 ### Bug Fixes

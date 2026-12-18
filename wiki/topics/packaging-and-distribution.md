@@ -36,6 +36,8 @@ How `ui-design-brain` became a standalone catalog and how consumers receive an e
 
 ## Decisions
 
+- 2026-12-14 — npm can expose a package before its signed attestation reaches every registry reader. During post-publication verification, an HTTP 404 for that exact attestation now triggers bounded reads. Checks pause for 5, 10 and 20 seconds and then at most 30 seconds until the ten-minute deadline. Other errors keep their existing handling. A timeout records the observed commit, version and missing URL. Verify the original signature and digest before any notification recovery. Never republish to recover a missing proof. See the [implementation record](../journal/2026-12-14-wait-for-npm-provenance.md).
+
 - 2026-12-14 — When main advances before publication, a stale job may return `waiting` only after identifying one pending Release for the new commit and rereading its identity. The job relinquishes its queue slot immediately. Follow the recorded run within 15 minutes and verify the package or analyzer decision. A cancellation or missing successor reopens the original release obligation. The matching main push must have passed Quality. See the [journal](../journal/2026-12-14-coordinate-npm-releases.md).
 
 - 2026-12-14 — Serialize release and wiki merges while preserving the tested Quality revision and signed publication evidence ([journal](../journal/2026-12-14-coordinate-npm-releases.md), [plan](../plans/2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md)).
