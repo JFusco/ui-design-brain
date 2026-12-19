@@ -6,5 +6,5 @@ overrides:
   # Move the affected 13.x dependency path (sigstore > make-fetch-happen > cacache) to the first fix for GHSA-c6wh-w8c3-cv3g.
   glob@13: 14.0.6
   'glob@>=13.0.5 <14.0.6': ^14.0.6
-  # Move the affected 10.x dependency paths to the first fix for GHSA-c859-jr93-m5j4.
-  minimatch@10: 11.0.8
+  # Move the affected 10.x dependency paths past GHSA-c859-jr93-m5j4 and to the first fix for GHSA-3924-r96c-gp9w.
+  minimatch@10: 11.0.10
