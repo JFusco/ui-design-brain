@@ -196,10 +196,18 @@ function retiredConnectionTargets(id, body, nodes, repoRoot) {
     try { decoded = decodeURIComponent(clean); } catch { return; }
     let target = path.posix.normalize(decoded.startsWith("/") ? decoded.slice(1) : path.posix.join(path.posix.dirname(id), decoded));
     if (!path.posix.extname(target)) target += ".md";
-    if (isConnectionsView(target)) targets.add(target);
+    if (isConnectionsView(target)) {
+      targets.add(target);
+      return;
+    }
+    const retired = target.toLowerCase();
+    if (!isConnectionsView(retired)) return;
+    const original = fs.statSync(path.join(repoRoot, retired), { bigint: true, throwIfNoEntry: false });
+    const resolved = fs.statSync(path.join(repoRoot, target), { bigint: true, throwIfNoEntry: false });
+    if (original && resolved && original.dev === resolved.dev && original.ino === resolved.ino) targets.add(retired);
   };
   for (const href of candidates.markdown) if (!href.startsWith("//")) record(href);
-  const referencedNote = [...nodes.keys()].filter(key => path.posix.basename(key).toLowerCase() === "connections.md");
+  const referencedNote = [...nodes.keys()].filter(key => key.startsWith("wiki/") && path.posix.basename(key).toLowerCase() === "connections.md");
   for (const href of candidates.obsidian) {
     const note = href.split("#", 1)[0].trim();
     if (/^connections(?:\.md)?$/i.test(note)) {
