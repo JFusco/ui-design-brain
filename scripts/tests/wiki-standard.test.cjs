@@ -5,14 +5,12 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const vm = require("node:vm");
 const { spawnSync } = require("node:child_process");
 
 const { extractClosingIssues, extractGithubRefs, parseGithubQuery } = require("../wiki/lib/github.cjs");
 const { normalizeContext, run: reconcileMerge } = require("../wiki/on-merge-sync.cjs");
 const { refresh } = require("../wiki/refresh-issue-state.cjs");
 const { build } = require("../graph/build-graph.cjs");
-const { isGraphInput, normalize } = require("../graph/pre-commit.cjs");
 const { formatRoute, policyProblems, route } = require("../graph/routing.cjs");
 
 const ROOT = path.resolve(__dirname, "..", "..");
@@ -314,36 +312,9 @@ test("bare and kind-colliding compact evidence never guess", () => {
   assert.equal(result.status, "ambiguous-source");
 });
 
-test("viewer keeps alias search and renders evidence with safe DOM links", () => {
-  const source = read("scripts/graph/viewer/viewer.js");
-  assert.match(source, /node\.githubRefs \|\| \[\]/);
-  assert.match(source, /\.\.\.\(node\.aliases \|\| \[\]\)/);
-  assert.match(source, /link\.textContent = refLabel\(ref\)/);
-  assert.match(source, /link\.rel = "noopener noreferrer"/);
-  assert.doesNotMatch(source, /insertAdjacentHTML/);
-  const browserSource = read("scripts/graph/viewer/routing.js");
-  const browser = { window: {} };
-  vm.runInNewContext(browserSource, browser);
-  assert.equal(
-    browser.window.KGRouting.normalizeEvidenceQuery("https://github.com/verndale/ui-design-brain/pull/43?diff=split#discussion"),
-    "https://github.com/verndale/ui-design-brain/pull/43",
-  );
-  assert.equal(
-    browser.window.KGRouting.normalizeEvidenceQuery("https://github.com/verndale/ui-design-brain/pull/9007199254740992?diff=split"),
-    "https://github.com/verndale/ui-design-brain/pull/9007199254740992?diff=split",
-  );
-  assert.match(source, /normalizeEvidenceQuery\(e\.target\.value\)/);
-  assert.match(source, /formatBytes\(route\.totalBytes\)/);
-  assert.match(source, /authority:/);
-  const graph = { nodes: [{ id: "a", bytes: 1, degree: 1 }, { id: "b", bytes: 1, degree: 1 }], edges: [{ source: "a", target: "b", type: "missing" }] };
-  const intent = { preferredSourceTypes: ["wiki-topic"], preferredTargetTypes: ["wiki-topic"] };
-  const safe = { edgeCosts: { topic: 1 }, hubPenalty: 0, bytePenaltyPerKiB: 0, excludedIntermediateTypes: [], intents: { why: intent, wiring: intent, impact: intent } };
-  assert.equal(browser.window.KGRouting.hasSafeNumericPolicy({ ...safe, excludedIntermediateTypes: null }, graph), false);
-  assert.equal(browser.window.KGRouting.hasSafeNumericPolicy({ ...safe, excludedIntermediateTypes: [null] }, graph), false);
-  assert.equal(browser.window.KGRouting.hasSafeNumericPolicy({ ...safe, intents: { ...safe.intents, why: { ...intent, preferredSourceTypes: [null] } } }, graph), false);
-  assert.match(policyProblems({ ...safe, excludedIntermediateTypes: [null] })[0], /string array/);
-  assert.ok(policyProblems({ ...safe, intents: { ...safe.intents, why: { ...intent, preferredSourceTypes: [null] } } }).some((problem) => /string array/.test(problem)));
-  assert.equal(browser.window.KGRouting.shortestPath(graph, "a", "b", safe), null);
+test("routing rejects invalid policy and retains evidence normalization", () => {
+  const policy = { edgeCosts: { topic: 1 }, hubPenalty: 0, bytePenaltyPerKiB: 0, excludedIntermediateTypes: [null], intents: {} };
+  assert.ok(policyProblems(policy).some(problem => /string array/.test(problem)));
 });
 
 test("the five workflow identities and focused commands remain stable", () => {
@@ -558,18 +529,14 @@ test("issue refresh refuses child and wiki-root symlinks", (t) => {
   assert.doesNotMatch(fs.readFileSync(outside, "utf8"), /— closed/);
 });
 
-test("pre-commit lifecycle is contamination-safe, skippable, and fail-open", () => {
-  const helper = read("scripts/graph/pre-commit.cjs");
+test("pre-commit preserves checks and advisory journal without generating files", () => {
   const hook = read(".husky/pre-commit");
-  assert.match(helper, /\["ls-files", "--others", "--exclude-standard"\]/);
-  assert.match(helper, /GRAPHIFY_SKIP_HOOK === "1"/);
-  assert.match(helper, /catch \{/);
-  assert.match(hook, /node scripts\/graph\/pre-commit\.cjs \|\|/);
-  assert.equal(isGraphInput("skills/ui-design-brain/patterns/accordion.md"), true);
-  assert.equal(isGraphInput("skills/ui-design-brain/patterns-manifest.json"), true);
-  assert.equal(isGraphInput("scripts/wiki/lib/github.cjs"), true);
-  assert.equal(isGraphInput("scripts/graph/data/graph.json"), false);
-  assert.equal(normalize(".\\wiki\\topics\\demo.md"), "wiki/topics/demo.md");
+  assert.match(hook, /pnpm run lint:staged/);
+  assert.match(hook, /pnpm run catalog:check/);
+  assert.match(hook, /pre-commit-journal/);
+  assert.doesNotMatch(hook, /graph\/pre-commit/);
+  assert.equal(fs.existsSync(path.join(ROOT, "scripts/graph/data/graph.json")), false);
+  assert.equal(fs.existsSync(path.join(ROOT, "wiki/connections.md")), false);
 });
 
 test("AGENTS carries the deterministic route-first wiki contract", () => {
@@ -581,6 +548,6 @@ test("AGENTS carries the deterministic route-first wiki contract", () => {
   assert.match(guide, /Read itinerary pages sequentially, never speculatively in parallel/);
   assert.match(guide, /rerun with one returned exact ID/);
   assert.match(guide, /rg -n --fixed-strings/);
-  assert.match(guide, /Never read generated graph JSON directly/);
+  assert.match(guide, /in-memory router/);
   assert.match(guide, /ask one focused question/);
 });

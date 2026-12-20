@@ -58,8 +58,6 @@
     "test": "pnpm run test:fast && pnpm run test:lifecycle && pnpm release:preflight:selftest",
     "verify:push": "pnpm run test",
     "verify:ci": "pnpm run lint && pnpm run test",
-    "graph:build": "node scripts/graph/build-graph.cjs",
-    "graph:view": "node scripts/graph/serve.cjs",
     "graph:navigate": "node scripts/wiki/navigate.cjs",
     "graph:check": "pnpm run evals:graph",
     "evals:graph": "node scripts/evals/graph-check.cjs",

@@ -3,20 +3,20 @@ aliases: [knowledge graph, context wiki, pattern graph, sigma.js viewer, plan ca
 ---
 # Knowledge graph & context wiki — Design History
 
-The deterministic knowledge graph + Sigma.js viewer and the context wiki (journal / topics / plans), ported from ai-orchestration.
+The deterministic catalog and wiki relationship model, originally ported from ai-orchestration. The standalone viewer was retired in favor of Obsidian.
 
 ## Current state
 
 - Both wiki writers are active under the verified JFusco credential. Wiki integrity offers an explicit `verify_bot` manual audit; normal push/PR checks receive no bot credential. Optional wiki AI remains disabled.
 
-- `pnpm graph:build` derives `scripts/graph/data/graph.json` from the catalog + root docs + wiki; `pnpm graph:view` renders it on loopback with a vendored Sigma.js stack; `pnpm graph:check` byte-compares a fresh rebuild and gates freshness without writes.
+- `pnpm graph:check` computes the catalog, root documentation and wiki relationship model directly in memory. It checks determinism, dangling endpoints, routing policy and retired-summary links.
 - Node types: `root-doc`, `skill`, `skill-index`, `manifest`, `ui-pattern`, `wiki-*`. Edges: `catalogs`, `see-also`, `references`, `links-to`, `topic`, `plan`, `covers`. The `catalogs` edge (manifest → each pattern) doubles as the catalog integrity gate.
-- The manifest is required and validated before generated writes. Topic, plan, and `covers` declarations remain in the graph when unresolved so one shared dangling-edge predicate fails loudly. Malformed plan paths also dangle instead of being discarded; `none`/`pending` sentinels and normalized `plans/`/`wiki/plans/` paths remain valid.
-- Pre-commit lifecycle writes skip unstaged graph input and fail open. Pre-push and CI use check-only contracts; wiki bots reuse the same builder.
-- The context wiki captures executed plans (Codex + Claude), GitHub PRs, and GitHub issues. Canonical repo-qualified `githubRefs` stay on the Markdown nodes that cite them, so the offline viewer and navigator can search, open, and route evidence without GitHub nodes, PR snapshots, or a live API. Slack ingestion is deliberately excluded.
+- The manifest is required and its catalog membership is validated. Topic, plan, and `covers` declarations remain in the graph when unresolved so one shared dangling-edge predicate fails loudly. Malformed plan paths also dangle instead of being discarded; `none`/`pending` sentinels and normalized `plans/`/`wiki/plans/` paths remain valid.
+- The pre-commit wiki reminder is advisory. Pre-push and CI run the check-only relationship integrity contract; wiki bots publish authored Markdown.
+- The context wiki captures executed plans (Codex + Claude), GitHub PRs, and GitHub issues. Canonical repo-qualified `githubRefs` stay on the Markdown nodes that cite them, so the offline navigator can resolve and route evidence without GitHub nodes, PR snapshots, or a live API. Slack ingestion is deliberately excluded.
 - `Quality / quality`, `Commit message lint / commitlint`, `Wiki integrity / check`, `Sync context wiki / sync`, and `Sync wiki issue state / sync` are the canonical checks. Merge reconciliation is a guarded bot PR with manual replay; issue refresh caches repeated repository-and-number lookups and annotates a line only when every cited issue is confirmed closed.
 - Direct single-topic history starts at `wiki/INDEX.md`; the byte-costed navigator is reserved for cross-page why, wiring, and impact questions.
-- Fence-aware evidence and Markdown-link extraction track delimiter length, and issue refresh refuses symlinked pages or wiki roots. Reconciliation validates the PR URL, repository, number, paths, and commits before writes; writer branches are fetched for lease-safe updates and closed unmerged review PRs are reopened. CLI and browser routing share byte weighting, URL suffix normalization, explicit authority, and fail-closed policy checks.
+- Fence-aware evidence and Markdown-link extraction track delimiter length, and issue refresh refuses symlinked pages or wiki roots. Reconciliation validates the PR URL, repository, number, paths, and commits before writes; writer branches are fetched for lease-safe updates and closed unmerged review PRs are reopened. CLI routing applies byte weighting, URL suffix normalization, explicit authority, and fail-closed policy checks.
 
 ## Decisions
 
@@ -59,3 +59,7 @@ The deterministic knowledge graph + Sigma.js viewer and the context wiki (journa
 - 2026-07-23 — feat(ui-design-brain): Add new UI patterns and update documentation ([PR #12](https://github.com/verndale/ui-design-brain/pull/12))
 - 2026-07-23 — feat(ci): Add workflows for knowledge graph and wiki sync ([PR #9](https://github.com/verndale/ui-design-brain/pull/9))
 - 2026-07-23 — Ported the knowledge-graph + wiki subsystem from ai-orchestration — full faithful port (routing + auto-generated connections in, pre-commit rebuild, dormant opt-in AI); Slack excluded ([plan](../plans/2026-07-23-port-knowledge-graph-wiki-subsystem.md), [journal](../journal/2026-07-23-knowledge-graph-wiki-subsystem.md), [issue #8](https://github.com/verndale/ui-design-brain/issues/8)).
+
+## Markdown navigation and Obsidian
+
+The repository retired the standalone wiki viewer and generated relationship summaries. Agent navigation derives its reading itinerary directly from authored Markdown, with existing catalog relationships retained where applicable. Wiki integrity validates the live relationship model; links to retired summaries must be migrated to the relevant authored pages. The personal Obsidian reader mirrors the context wiki from committed project history. Existing published knowledge and package readers retain their own sources. [Migration issue](https://github.com/JFusco/ui-design-brain/issues/210).

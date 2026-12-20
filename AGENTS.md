@@ -56,14 +56,12 @@ The alias/name/count fields (steps 1–5) are maintained **by hand**. The catalo
 
 ## Knowledge graph and repository wiki operations
 
-The repo carries a deterministic **knowledge graph** — over the manifest, patterns, root docs, and the wiki — rendered in a vendored Sigma.js viewer, plus a **context wiki** (`wiki/` — journal, topics, plans) recording *why the repo is the way it is*. Both are ported from `@verndale/ai-orchestration`. Details: [`scripts/graph/README.md`](scripts/graph/README.md) and [`wiki/MECHANICS.md`](wiki/MECHANICS.md).
+The repo carries a deterministic **knowledge graph** — over the manifest, patterns, root docs, and the wiki — computed from source in memory, plus a **context wiki** (`wiki/` — journal, topics, plans) recording *why the repo is the way it is*. Both are ported from `@verndale/ai-orchestration`. Details: [`scripts/graph/README.md`](scripts/graph/README.md) and [`wiki/MECHANICS.md`](wiki/MECHANICS.md).
 
-- `pnpm graph:build` — rebuild `scripts/graph/data/graph.json` + the generated `wiki/connections*` pages (both committed; the pre-commit hook rebuilds and stages them).
-- `pnpm graph:view` — serve the interactive viewer on loopback at `http://127.0.0.1:4173`.
 - `pnpm graph:check` — 17-case freshness + integrity gate (check-only CI/pre-push backstop for the pre-commit rebuild).
 
 - **Query GitHub evidence unambiguously:** use a full URL, `owner/repo PR #123`, `owner/repo issue #123`, or `owner/repo#123`. Never query a bare `#123`; evidence resolves to the existing page that cites it, not a live GitHub node.
-- **Generated wiring map:** [`wiki/connections.md`](wiki/connections.md) routes catalog membership, pattern references, skill references, and wiki relations. Open only the section named by the itinerary; `pnpm graph:build` rebuilds it and `pnpm run wiki:check` verifies it.
+- **Catalog and wiki wiring:** use `node scripts/wiki/navigate.cjs` for the exact relationship route. Open authored Markdown in Obsidian for visual exploration.
 
 Merge sync writes the journal entry for every merged pull request with a substantive change; after executing a plan, follow `wiki/MECHANICS.md` (journal entry + archived plan + topic Decisions) in the same delivery. Executed plans are archived with `pnpm wiki:archive-plan`; merge and issue workflows reconcile repo-qualified citations into Markdown and graph nodes derive offline `githubRefs` from them. Slack ingestion is intentionally **not** part of this subsystem.
 
@@ -87,8 +85,8 @@ Use `wiki/` as this repository's existing context source. Never bulk-load that d
 - Read itinerary pages sequentially, never speculatively in parallel, and stop as soon as the answer is grounded.
 - If resolution is ambiguous, rerun with one returned exact ID; never open every candidate.
 - Never use `grep`, `find`, or recursive `rg` as initial wiki discovery. After a router miss, run at most one root-scoped exact search: `rg -n --fixed-strings "<exact term>" wiki/`. If it fails, inspect one known source path or ask one focused question; never widen the search.
-- Never read generated graph JSON directly.
-- This installation owns navigation only. Preserve this repository's existing wiki authoring, validation, hooks, workflows, and generated-data conventions.
+- Use the in-memory router for cross-page relationships.
+- This installation owns navigation only. Preserve this repository's existing wiki authoring, validation, hooks, and workflows.
 
 This managed block is shared by Codex, Cursor, and Claude (via `@AGENTS.md` in `CLAUDE.md`).
 <!-- wiki-skill:end -->

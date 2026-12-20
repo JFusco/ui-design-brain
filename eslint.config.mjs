@@ -8,29 +8,16 @@ export default [
       "dist/**",
       "coverage/**",
       "scripts/tests/fixtures/**",
-      "scripts/graph/viewer/vendor/**",
-      "scripts/graph/data/**",
+      "scripts/wiki/lib/vendor/**",
     ],
   },
   js.configs.recommended,
   {
     files: ["**/*.{js,cjs,mjs}"],
-    ignores: ["scripts/graph/viewer/*.js"],
     languageOptions: {
       globals: {
         ...globals.node,
         ...globals.commonjs,
-      },
-    },
-  },
-  {
-    files: ["scripts/graph/viewer/*.js"],
-    languageOptions: {
-      globals: {
-        ...globals.browser,
-        Sigma: "readonly",
-        graphology: "readonly",
-        graphologyLibrary: "readonly",
       },
     },
   },

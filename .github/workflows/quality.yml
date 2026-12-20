@@ -51,7 +51,7 @@ jobs:
             fi
             full=false; reason='wiki-only change'
             while IFS= read -r file; do
-              case "$file" in wiki/*|scripts/graph/data/graph.json) ;; *) full=true; reason='substantive change'; break ;; esac
+              case "$file" in wiki/*) ;; *) full=true; reason='substantive change'; break ;; esac
             done <<< "$changed_files"
             if [ -z "$changed_files" ]; then full=true; reason='empty change set'; fi
           fi
