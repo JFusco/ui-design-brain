@@ -10,14 +10,14 @@ function descendant(parent, child) {
   return git('merge-base', parent, child) === parent;
 }
 
-function checkRange(tested, base, allowWiki) {
+function checkRange(tested, base, allowWiki, allowLegacyGraph = false) {
   if (tested === base) return;
   expect(allowWiki && descendant(tested, base), 'Base differs from the tested revision');
   expect(git('rev-list', '--first-parent', base).split('\n').includes(tested),
     'Tested commit is not on the first-parent line');
   const changes = git('log', '--first-parent', '--diff-merges=first-parent', '--no-renames',
     '--format=', '--name-only', '-z', tested + '..' + base).split('\0').filter(Boolean);
-  expect(changes.every(path => path.startsWith('wiki/') || path === 'scripts/graph/data/graph.json'),
+  expect(changes.every(path => path.startsWith('wiki/') || (allowLegacyGraph && path === 'scripts/graph/data/graph.json')),
     'Untested non-wiki changes on main');
 }
 
@@ -46,9 +46,12 @@ async function admit({ repository, tested, trigger, event, ref, current }, verif
   const stable = git('tag', '--sort=-v:refname').split('\n').find(t => /^v\d+\.\d+\.\d+$/.test(t));
   expect(stable === priorTag, 'Release tag and version on main disagree. Inspect partial publication');
   const commit = git('rev-parse', priorTag + '^{commit}');
-  expect(descendant(commit, tip) && manifest(commit).version === version, 'Invalid release history');
+  const publishedManifest = manifest(commit);
+  expect(descendant(commit, tip) && publishedManifest.version === version, 'Invalid release history');
   const prior = await verify({ repository, name, version, commit });
-  checkRange(prior.revision, git('rev-parse', commit + '^'), allowWiki);
+  // Honor the historical path allowance only for a verified publication with the old graph lifecycle.
+  const allowLegacyGraph = Boolean(publishedManifest.scripts?.['graph:build']);
+  checkRange(prior.revision, git('rev-parse', commit + '^'), allowWiki, allowLegacyGraph);
   expect(latest() === tip, 'main changed during verification. A fresh release run must cover this change');
   if (descendant(base, commit)) {
     return { priorTag, base, prior, outcome: 'superseded', reason: 'The verified release contains this revision' };
@@ -57,7 +60,7 @@ async function admit({ repository, tested, trigger, event, ref, current }, verif
     expect(findSuccessor, 'Newer main needs a fresh eligible run. Check coverage before retrying');
     if (allowWiki) {
       const files = git('diff', '--no-renames', '--name-only', '-z', tip + '^', tip).split('\0').filter(Boolean);
-      expect(files.some(path => !path.startsWith('wiki/') && path !== 'scripts/graph/data/graph.json'),
+      expect(files.some(path => !path.startsWith('wiki/')),
         'Wiki-only Quality cannot inherit a release obligation');
     }
     const successor = findSuccessor({ repository, tip, current, quality: allowWiki });

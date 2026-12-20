@@ -1,7 +1,7 @@
 name: Sync context wiki
 
 # Reconcile offline evidence from a merged PR into Markdown, rebuild this
-# repository's curated catalog graph, and open a review PR. Manual dispatch
+# repository context wiki, and open a review PR. Manual dispatch
 # replays an already-merged PR; no durable PR snapshot or live API is created.
 
 on:
@@ -113,10 +113,9 @@ jobs:
           git fetch origin "+refs/heads/${branch}:refs/remotes/origin/${branch}" || true
           git checkout -B "$branch" "origin/${BASE_BRANCH}"
           node scripts/wiki/on-merge-sync.cjs --context "$RUNNER_TEMP/wiki-merge.json"
-          pnpm run graph:build
           pnpm run wiki:check
           pnpm run graph:check
-          git add -- wiki scripts/graph/data/graph.json
+          git add -- ':(glob)wiki/**/*.md' ':(exclude)wiki/connections.md' ':(exclude)wiki/connections/**'
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No wiki changes for ${GITHUB_REPOSITORY}#${PR_NUMBER}."

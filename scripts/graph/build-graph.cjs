@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 
-// Knowledge-graph builder for ui-design-brain. Walks the repo and emits a
-// typed node/edge graph to scripts/graph/data/graph.json for the interactive viewer
-// (scripts/graph/viewer/).
+// Build the catalog and wiki relationship model in memory for agent navigation.
 //
 // Nodes  = knowledge units, one per file: the skill entry point, its index + manifest,
 //          each UI pattern, root docs, and the context-wiki pages.
@@ -17,7 +15,7 @@
 //   covers     a wiki topic -> the runtime surfaces declared in its `covers:` metadata
 //
 // Everything is derived deterministically from the files — no guessing, no LLM.
-// Output is timestamp-free so a rebuild only diffs when the content graph changes.
+// The in-memory graph is deterministic.
 // Reuses the flat-frontmatter reader from scripts/wiki/lib/frontmatter.cjs.
 
 const fs = require("fs");
@@ -26,17 +24,13 @@ const frontmatter = require("../wiki/lib/frontmatter.cjs");
 const { extractGithubRefs, withoutFencedCode } = require("../wiki/lib/github.cjs");
 
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const OUT_FILE = path.join(__dirname, "data", "graph.json");
 
 // The catalog skill and its machine-readable backbone.
 const SKILL_ROOT = "skills/ui-design-brain";
 const MANIFEST_ID = `${SKILL_ROOT}/patterns-manifest.json`;
 const PATTERNS_PREFIX = `${SKILL_ROOT}/patterns/`;
 
-// The generated governance-connections pages (a view of the graph, rendered into the
-// wiki as a small index at wiki/connections.md plus per-section files under
-// wiki/connections/). Excluded from the graph itself — otherwise their many links would
-// become links-to edges, making them mega-nodes and coupling the graph to its own view.
+// Retired summary paths are excluded as graph nodes; strict validation reports authored links to them.
 const CONNECTIONS_INDEX_ID = "wiki/connections.md";
 const CONNECTIONS_DIR_ID = "wiki/connections";
 const INVALID_PLAN_PREFIX = "wiki/plans/.invalid/";
@@ -60,7 +54,6 @@ const toPosix = (p) => p.split(path.sep).join("/");
 // build() accepts a root override for check-only fixtures and callers. Helpers must use
 // that root too; closing over REPO_ROOT produces host-relative ids for an alternate tree.
 const relTo = (repoRoot, abs) => toPosix(path.relative(repoRoot, abs));
-const rel = (abs) => relTo(REPO_ROOT, abs);
 
 // Same skip rules as link resolution: external, anchors, template vars, placeholders.
 function isSkippable(target) {
@@ -189,7 +182,49 @@ function extractBacktickFiles(text) {
   return out;
 }
 
-function build({ repoRoot = REPO_ROOT } = {}) {
+// Strict validation uses the shared Markdown parser and retains this project's split-summary paths.
+function retiredConnectionTargets(id, body, nodes, repoRoot) {
+  const { retiredLinkCandidates } = require("../wiki/lib/retired-links.cjs");
+  const parsed = frontmatter.split(body);
+  const archivedPlan = id.startsWith("wiki/plans/") && id !== "wiki/plans/INDEX.md";
+  const candidates = retiredLinkCandidates({ raw: parsed.fmLines.join("\n"), body: parsed.bodyLines.join("\n"), archivedPlan });
+  const targets = new Set();
+  const record = href => {
+    const clean = href.split("#")[0].split("?")[0];
+    if (!clean || /^(?:[a-z][a-z0-9+.-]*:|#)/i.test(href)) return;
+    let decoded;
+    try { decoded = decodeURIComponent(clean); } catch { return; }
+    let target = path.posix.normalize(decoded.startsWith("/") ? decoded.slice(1) : path.posix.join(path.posix.dirname(id), decoded));
+    if (!path.posix.extname(target)) target += ".md";
+    if (isConnectionsView(target)) {
+      targets.add(target);
+      return;
+    }
+    const retired = target.toLowerCase();
+    if (!isConnectionsView(retired)) return;
+    const original = fs.statSync(path.join(repoRoot, retired), { bigint: true, throwIfNoEntry: false });
+    const resolved = fs.statSync(path.join(repoRoot, target), { bigint: true, throwIfNoEntry: false });
+    if (original && resolved && original.dev === resolved.dev && original.ino === resolved.ino) targets.add(retired);
+  };
+  for (const href of candidates.markdown) if (!href.startsWith("//")) record(href);
+  const referencedNote = [...nodes.keys()].filter(key => key.startsWith("wiki/") && path.posix.basename(key).toLowerCase() === "connections.md");
+  for (const href of candidates.obsidian) {
+    const note = href.split("#", 1)[0].trim();
+    if (/^connections(?:\.md)?$/i.test(note)) {
+      const sibling = referencedNote.some(key => path.posix.dirname(key) === path.posix.dirname(id));
+      if (!sibling && (fs.existsSync(path.join(repoRoot, CONNECTIONS_INDEX_ID)) || !referencedNote.length)) targets.add(CONNECTIONS_INDEX_ID);
+      continue;
+    }
+    record(href);
+    if (!/^(?:\.{1,2}\/|[a-z][a-z0-9+.-]*:|#)/i.test(href)) {
+      record("/" + href.replace(/^\/+/, ""));
+      record("/wiki/" + href.replace(/^\/+/, ""));
+    }
+  }
+  return targets;
+}
+
+function build({ repoRoot = REPO_ROOT, rejectRetiredConnectionsLinks = false } = {}) {
   const manifestAbs = path.join(repoRoot, MANIFEST_ID);
   const bySlug = loadManifest(manifestAbs, repoRoot);
 
@@ -206,7 +241,7 @@ function build({ repoRoot = REPO_ROOT } = {}) {
 
   for (const abs of absFiles) {
     const id = relTo(repoRoot, abs);
-    if (isConnectionsView(id)) continue; // the generated view is never a node in the graph
+    if (isConnectionsView(id)) continue; // retired summary paths are never graph nodes
     const type = typeOf(id);
     if (!type) continue;
     let text;
@@ -284,6 +319,11 @@ function build({ repoRoot = REPO_ROOT } = {}) {
   const linkCounts = new Map(); // `${src} ${tgt}` -> {count, anchors:Set}
   for (const [id, text] of fileText) {
     if (!id.endsWith(".md")) continue;
+    if (rejectRetiredConnectionsLinks) {
+      for (const target of retiredConnectionTargets(id, text, nodes, repoRoot)) {
+        edges.push({ source: id, target, type: "links-to" });
+      }
+    }
     for (const { target, anchor } of extractLinks(path.join(repoRoot, id), text, repoRoot)) {
       if (target === id || !nodes.has(target)) continue;
       const key = `${id}${EDGE_KEY_SEP}${target}`;
@@ -377,176 +417,19 @@ function danglingEdges(graph) {
   return graph.edges.filter((e) => !ids.has(e.source) || !ids.has(e.target));
 }
 
-// Canonical serialization — the exact bytes graph:build writes. Shared with the
-// graph-freshness eval so builder and checker never disagree on formatting.
+// Stable serialization for the in-memory determinism check.
 function render(graph) {
   return JSON.stringify(graph, null, 2) + "\n";
 }
 
-// Coarse "area" for cross-subsystem filtering: the pattern catalog, the wiki, and root
-// docs. A links-to edge is a seam when its endpoints sit in different areas.
-function areaOf(id) {
-  if (id.startsWith(`${SKILL_ROOT}/`) || id === MANIFEST_ID) return "catalog";
-  if (id.startsWith("wiki/")) return "wiki";
-  return "root";
-}
-
-// Render the graph as a set of human/agent-readable markdown pages: a small index at
-// wiki/connections.md that routes to per-section files under wiki/connections/. Returns a
-// { <repo-relative-posix-path>: <content> } map so a reader loads only the section its
-// question needs. Node links from a section file resolve to the repo root via `../../<id>`
-// (section files sit two levels down). Deterministic + timestamp-free, like render() above.
-function renderConnections(graph) {
-  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
-  const link = (id) => {
-    const n = byId.get(id);
-    const label = (n ? n.label : path.basename(id)).replace(/[[\]]/g, "");
-    return `[${label}](../../${id})`;
-  };
-  const edgesOf = (t) => graph.edges.filter((e) => e.type === t);
-  const finish = (lines) => lines.join("\n").replace(/\n*$/, "") + "\n";
-
-  const head = (title, desc) => [
-    `# Connections — ${title}`,
-    "",
-    desc,
-    "",
-    "Part of the [connections map](../connections.md), generated from the knowledge graph — **do not edit by hand**. Rebuilt on every `pnpm graph:build` and verified fresh by `pnpm graph:check`.",
-    "",
-  ];
-
-  // Catalog membership — the manifest and every pattern it catalogs.
-  const catalog = () => {
-    const out = head("Catalog membership", "Every pattern the manifest catalogs, with its alias and cross-reference counts.");
-    const patterns = graph.nodes.filter((n) => n.type === "ui-pattern").sort((a, b) => a.id.localeCompare(b.id));
-    const seeAlso = edgesOf("see-also");
-    out.push(`The manifest catalogs ${patterns.length} pattern${patterns.length === 1 ? "" : "s"}:`, "");
-    for (const p of patterns) {
-      const refs = seeAlso.filter((e) => e.source === p.id || e.target === p.id).length;
-      out.push(`- ${link(p.id)} — ${p.aliases.length} alias${p.aliases.length === 1 ? "" : "es"}, ${refs} see-also link${refs === 1 ? "" : "s"}`);
-    }
-    return finish(out);
-  };
-
-  // Pattern cross-references — the see-also mesh.
-  const seeAlsoSection = () => {
-    const out = head("Pattern cross-references", "Patterns that point at one another through inline-code `see-also` references.");
-    const patterns = graph.nodes.filter((n) => n.type === "ui-pattern").sort((a, b) => a.id.localeCompare(b.id));
-    const seeAlso = edgesOf("see-also");
-    let any = false;
-    for (const p of patterns) {
-      const targets = seeAlso.filter((e) => e.source === p.id).map((e) => e.target).sort();
-      if (!targets.length) continue;
-      any = true;
-      out.push(`- ${link(p.id)} → ${targets.map(link).join(", ")}`);
-    }
-    if (!any) out.push("_No see-also references yet._");
-    return finish(out);
-  };
-
-  // Skill references — SKILL.md / index.md into the catalog.
-  const references = () => {
-    const out = head("Skill references", "What the skill entry point and its index cite: the manifest, the index, and pattern files.");
-    const sources = graph.nodes.filter((n) => n.type === "skill" || n.type === "skill-index").sort((a, b) => a.id.localeCompare(b.id));
-    const refEdges = edgesOf("references");
-    for (const s of sources) {
-      const refs = refEdges.filter((e) => e.source === s.id).map((e) => e.target).sort();
-      out.push(refs.length ? `- ${link(s.id)} → ${refs.map(link).join(", ")}` : `- ${link(s.id)} — no catalog references`);
-    }
-    return finish(out);
-  };
-
-  // Wiki wiring — topics/plans/journal relations plus cross-area seams.
-  const wikiWiring = () => {
-    const out = head("Wiki wiring", "How the context wiki connects: journal → plan, page → topic, and links that cross between the catalog and the wiki.");
-    const planEdges = edgesOf("plan").sort((a, b) => a.source.localeCompare(b.source));
-    out.push("## Journal → plan", "");
-    if (planEdges.length) for (const e of planEdges) out.push(`- ${link(e.source)} → ${link(e.target)}`);
-    else out.push("_No journal-to-plan links yet._");
-    const topicEdges = edgesOf("topic").sort((a, b) => a.source.localeCompare(b.source) || a.target.localeCompare(b.target));
-    out.push("", "## Page → topic", "");
-    if (topicEdges.length) for (const e of topicEdges) out.push(`- ${link(e.source)} → ${link(e.target)}`);
-    else out.push("_No topic links yet._");
-    const seams = edgesOf("links-to")
-      .filter((e) => areaOf(e.source) !== areaOf(e.target))
-      .sort((a, b) => a.source.localeCompare(b.source) || a.target.localeCompare(b.target));
-    out.push("", "## Cross-area links (seams)", "");
-    if (seams.length) for (const e of seams) out.push(`- ${link(e.source)} → ${link(e.target)}${e.count > 1 ? ` (×${e.count})` : ""}`);
-    else out.push("_No cross-area links yet._");
-    return finish(out);
-  };
-
-  const index = () =>
-    finish([
-      "# Connections — catalog + wiki wiring",
-      "",
-      "Generated from the knowledge graph ([`scripts/graph/build-graph.cjs`](../scripts/graph/build-graph.cjs)) — **do not edit by hand**.",
-      "Rebuilt on every `pnpm graph:build` and verified fresh by `pnpm graph:check`. It maps how the catalog and the",
-      "context wiki wire together (open the graph viewer with `pnpm graph:view` for the full, interactive picture).",
-      "",
-      "This is a small index — open the section your question needs:",
-      "",
-      "- [Catalog membership](connections/catalog.md) — every pattern the manifest catalogs, with alias and cross-reference counts.",
-      "- [Pattern cross-references](connections/see-also.md) — the see-also mesh between patterns.",
-      "- [Skill references](connections/references.md) — what SKILL.md and index.md cite in the catalog.",
-      "- [Wiki wiring](connections/wiki-wiring.md) — journal → plan, page → topic, and cross-area seams.",
-    ]);
-
-  return {
-    [CONNECTIONS_INDEX_ID]: index(),
-    [`${CONNECTIONS_DIR_ID}/catalog.md`]: catalog(),
-    [`${CONNECTIONS_DIR_ID}/see-also.md`]: seeAlsoSection(),
-    [`${CONNECTIONS_DIR_ID}/references.md`]: references(),
-    [`${CONNECTIONS_DIR_ID}/wiki-wiring.md`]: wikiWiring(),
-  };
-}
-
-function run() {
-  const graph = build();
-
-  // Integrity gate: every edge endpoint must resolve to a node. Check before writing so
-  // a broken graph never overwrites the committed artifacts.
-  const dangling = danglingEdges(graph);
-  if (dangling.length) {
-    console.error(`FAIL: ${dangling.length} edge(s) with unresolved endpoints.`);
-    for (const d of dangling.slice(0, 10)) console.error(`  ${d.type} ${d.source} -> ${d.target}`);
-    process.exit(1);
-  }
-
-  fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
-  fs.writeFileSync(OUT_FILE, render(graph));
-
-  const connFiles = renderConnections(graph);
-  for (const [relPath, content] of Object.entries(connFiles)) {
-    const abs = path.join(REPO_ROOT, relPath);
-    fs.mkdirSync(path.dirname(abs), { recursive: true });
-    fs.writeFileSync(abs, content);
-  }
-
-  console.log(`Knowledge graph → ${rel(OUT_FILE)}`);
-  console.log(`Connections pages → ${Object.keys(connFiles).length} files (index + sections under ${CONNECTIONS_DIR_ID}/)`);
-  console.log(`  nodes: ${graph.counts.nodes}   edges: ${graph.counts.edges}`);
-  const fmt = (obj) =>
-    Object.entries(obj)
-      .sort((a, b) => b[1] - a[1])
-      .map(([k, v]) => `${k}=${v}`)
-      .join("  ");
-  console.log(`  node types: ${fmt(graph.counts.byType)}`);
-  console.log(`  edge types: ${fmt(graph.counts.byEdgeType)}`);
-}
-
-if (require.main === module) run();
-
 module.exports = {
   build,
   render,
-  renderConnections,
   danglingEdges,
   typeOf,
   extractLinks,
   extractBacktickFiles,
   extractLabel,
-  OUT_FILE,
   REPO_ROOT,
   CONNECTIONS_INDEX_ID,
   CONNECTIONS_DIR_ID,

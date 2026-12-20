@@ -145,3 +145,60 @@ for (const [label, plan] of [
     assert.ok(dangling[0].target.startsWith("wiki/plans/.invalid/"));
   });
 }
+
+test("retired connection links fail validation without changing ordinary in-memory routes", (t) => {
+  const root = fixture(t);
+  for (const link of [
+    "[Connections](../connections.md)",
+    "[Connections [legacy]](../connections.md)",
+    "[Connections [legacy [summary]]](../connections.md)",
+    "[Connections \\[legacy\\]](../connections.md)",
+    '[Connections](../connections.md "Summary")',
+    String.raw`[Connections](../connections.md "The \"full\" map")`,
+    "10. See [Connections][ref].\n\n    [ref]: ../connections.md",
+    "10.\tSee [Connections][ref].\n\n    [ref]: ../connections.md",
+    "- ```md\n  example\n  ```\n\n[Connections](../connections.md)",
+    "```code```\n\n[Connections](../connections.md)",
+    "```md\n> ```\n[Connections](../connections.md)\n```\n\n[Connections](../connections.md)",
+    "> ```md\n> > ```\n> [[connections]]\n> ```\n> [Connections](../connections.md)",
+    "> ```md\n> [[connections]]\n\n[Connections](../connections.md)",
+    "- - ```md\n    [[connections]]\n    ```\n\n[Connections](../connections.md)",
+    "<!--\n```md\n-->\n\n[Connections](../connections.md)",
+    "%%\n```md\n%%\n\n[Connections](../connections.md)",
+    "```md\n<!--\n```\n\n[Connections](../connections.md)\n-->",
+    "```md\n%%\n```\n\n[Connections](../connections.md)\n%%",
+    "# Example `\n[Connections](../connections.md) and `code`",
+    "`<!--` [Connections](../connections.md) `-->`",
+    "`<!--\nexample`\n\n[Connections](../connections.md)",
+    "[Connections](<../connections.md>)",
+    "[Connections][ref]\n\n[ref]: ../connections.md",
+    "[[connections]]",
+  ]) {
+    write(root, "wiki/topics/demo.md", `# Demo\n\n${link}\n`);
+    assert.ok(!danglingEdges(build({ repoRoot: root })).some(d => d.target === "wiki/connections.md"));
+    assert.ok(danglingEdges(build({ repoRoot: root, rejectRetiredConnectionsLinks: true })).some(d => d.target === "wiki/connections.md"), link);
+  }
+  write(root, "wiki/topics/demo.md", "# Demo\n\n[[connections/catalog]]\n");
+  assert.ok(danglingEdges(build({ repoRoot: root, rejectRetiredConnectionsLinks: true })).some(d => d.target === "wiki/connections/catalog.md"));
+  for (const body of [
+    "# Demo\n\n- ```md\n  [[connections]]\n  ```\n",
+    "# Demo\n\n```[Connections](../connections.md)```\n",
+    "# Demo\n\n```md\n> ```\n[Connections](../connections.md)\n```\n",
+    "# Demo\n\n> ```md\n> > ```\n> [[connections]]\n> ```\n",
+    "# Demo\n\n> ```md\n> [[connections]]\n",
+    "# Demo\n\n- - ```md\n    [[connections]]\n    ```\n",
+    "# Demo\n\n<!--\n```md\n[[connections]]\n-->\n",
+    "# Demo\n\n%%\n```md\n[[connections]]\n%%\n",
+    "# Demo\n\n%% [[connections]] %%\n",
+    "# Demo\n\n---\n    [[connections]]\n",
+    "---\naliases: [Demo] # [[connections]]\n---\n# Demo\n",
+  ]) {
+    write(root, "wiki/topics/demo.md", body);
+    assert.ok(!danglingEdges(build({ repoRoot: root, rejectRetiredConnectionsLinks: true })).some(d => d.target === "wiki/connections.md"), body);
+  }
+  write(root, "wiki/topics/demo.md", "# Demo\n");
+  write(root, "wiki/plans/2026-01-01-old.md", "# Old plan\n\n[Connections](../connections.md)\n");
+  assert.ok(!danglingEdges(build({ repoRoot: root, rejectRetiredConnectionsLinks: true })).some(d => d.target === "wiki/connections.md"));
+  write(root, "wiki/plans/2026-01-01-old.md", '---\nrelated: "[[wiki/connections]]"\n---\n# Old plan\n');
+  assert.ok(danglingEdges(build({ repoRoot: root, rejectRetiredConnectionsLinks: true })).some(d => d.target === "wiki/connections.md"));
+});
