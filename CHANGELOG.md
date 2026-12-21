@@ -1,3 +1,5 @@
+## [1.18.14](https://github.com/JFusco/ui-design-brain/compare/v1.18.13...v1.18.14) (2026-12-21)
+
 ## [1.18.13](https://github.com/JFusco/ui-design-brain/compare/v1.18.12...v1.18.13) (2026-12-15)
 
 ### Bug Fixes
