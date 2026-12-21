@@ -57,7 +57,7 @@
     "test:lifecycle": "node --test scripts/tests/*.test.cjs scripts/tests/*.test.mjs",
     "test": "pnpm run test:fast && pnpm run test:lifecycle && pnpm release:preflight:selftest",
     "verify:push": "pnpm run test",
-    "verify:ci": "pnpm run lint && pnpm run test",
+    "verify:ci": "node --test scripts/wiki/lib/merge-reads.test.cjs && pnpm run lint && pnpm run test",
     "graph:navigate": "node scripts/wiki/navigate.cjs",
     "graph:check": "pnpm run evals:graph",
     "evals:graph": "node scripts/evals/graph-check.cjs",
