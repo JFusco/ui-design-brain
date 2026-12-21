@@ -20,6 +20,8 @@ The deterministic catalog and wiki relationship model, originally ported from ai
 
 ## Decisions
 
+- 2026-12-21 — [Wiki merge recovery](../journal/2026-12-21-wiki-merge-recovery.md) — retry temporary reads and verify merge outcomes.
+
 - 2026-12-20 — chore(wiki): retire generated relationship artifacts ([jfusco/ui-design-brain PR #211](https://github.com/jfusco/ui-design-brain/pull/211))
 - 2026-12-15 — fix(release): coordinate npm and automated merges ([jfusco/ui-design-brain PR #197](https://github.com/jfusco/ui-design-brain/pull/197))
 - 2026-12-11 — ci(wiki): auto-merge wiki PRs [skip release] ([jfusco/ui-design-brain PR #190](https://github.com/jfusco/ui-design-brain/pull/190))

@@ -30,6 +30,8 @@ Why this repo is the way it is: executed plans, decisions, and change history. R
 
 ## Journal
 
+- 2026-12-21 — [Wiki merge recovery](journal/2026-12-21-wiki-merge-recovery.md) — retry temporary reads and verify merge outcomes.
+
 - 2026-12-19 — [Retire the wiki viewer](journal/2026-12-19-retire-wiki-viewer.md) — live catalog and wiki navigation.
 
 - 2026-12-14 — [Wait for delayed npm provenance](journal/2026-12-14-wait-for-npm-provenance.md) — keep notification tied to the signed original package.
