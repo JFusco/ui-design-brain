@@ -1,8 +1,6 @@
 # UI Design Brain — agent guide
 
-Guidance for any AI coding agent (Claude Code, Codex, Cursor, Copilot, …) working in this repository.
-
-## What this repo is
+## Project scope
 
 `ui-design-brain` is the single source of truth for **one** agent skill — a catalog of canonical UI component patterns. All catalog content lives under `skills/ui-design-brain/` and nowhere else:
 
@@ -17,9 +15,6 @@ This repository owns canonical names, slugs, aliases, contextual disambiguation,
 
 Everything outside `skills/` is repo tooling (commits, release, CI). See [README.md](README.md) ("Where to find things") and [CONTRIBUTING.md](CONTRIBUTING.md) for the long-form detail.
 
-## Environment
-
-Node 24+ and pnpm 10+ (via Corepack); `pnpm install`. Catalog content is markdown + JSON authored by hand. Run `pnpm catalog:build` after source changes so `catalog-manifest.json` carries fresh schema and digest provenance. Repository quality is `pnpm verify:ci`: ESLint, catalog/projection tests, the packed offline consumer fixture, and the knowledge-graph/context-wiki contract (see [Knowledge graph and repository wiki operations](#knowledge-graph-and-repository-wiki-operations)). Follow Git delivery below for issue branches and PRs; do not manually tag or publish.
 
 ## Editing this skill
 
@@ -54,6 +49,62 @@ The alias/name/count fields (steps 1–5) are maintained **by hand**. The catalo
 
 `skills/_meta/` is authoritative for pattern structure. When creating or editing a pattern, **copy `skills/_meta/_pattern-template.md` to `skills/ui-design-brain/patterns/<slug>.md`** and follow `skills/_meta/_sections.md`, then complete the Catalog-integrity steps above. (`skills/_meta/` is authoring-only — never loaded at runtime or projected.)
 
+## Development and verification
+
+Use Node 24.14+ and the pnpm version pinned in `package.json` via Corepack.
+Run `pnpm install --frozen-lockfile`. After catalog changes, run
+`pnpm catalog:build`. Run `pnpm run verify:ci` for lint, catalog and
+projection tests, the packed offline fixture and graph and wiki checks.
+
+## Commit message standard
+
+Use `type(scope): action` with a lowercase scope and an imperative subject
+of at most 50 characters. Separate the body with a blank line and wrap
+body and footer lines at 72 characters. Commitlint checks local messages,
+PR titles and the commit range in CI.
+
+## Git delivery flow
+
+For Office assignments, follow the supplied instructions. The Office owns
+publication and closeout. For interactive delivery, use these steps.
+
+1. Start from current `main`. In a safe checkout, switch to `main` and run
+   `git pull --ff-only`. If the checkout is busy or has local work, fetch
+   `origin/main` and use a clean, isolated worktree. Preserve unrelated edits.
+2. Create one actionable issue with existing labels
+   using `github-issue-creator`, or reuse the issue the request names.
+   Read back the saved issue and labels before creating the branch.
+3. Create `codex/<issue-number>-<short-slug>` from the updated base.
+4. Implement only the issue scope. Run focused tests and `pnpm run verify:ci`.
+5. Review the staged diff. Commit only intended files with a scoped
+   Conventional Commit and push the issue branch. Never bypass hooks,
+   failing checks or branch protection. Never push directly to `main`.
+6. Use a conventional title and the exact `.github/pull_request_template.md`
+   headings in order. Replace placeholders, include `Closes #<issue-number>`,
+   record checks, risks and rollback, and complete the checklist. Run
+   `pnpm run lint:pr` before opening the PR against `main`. Read back the
+   saved title, body, issue link and head.
+7. Resolve review findings and verify required checks on the current PR
+   head. Repeat after edits. The Office merges board-delivered PRs after
+   review and checks pass. Only The Office merges Pin Courier and retained
+   Dependabot PRs. For interactive repository maintenance, leave the PR open
+   for review. Do not merge it. Retrospective actions follow the exception below.
+8. Verify the merged PR, head, issue closure and board status. Remove only
+   this delivery’s local and remote branches whose tips match the merged
+   head, clean temporary worktrees and scratch files. Preserve dirty,
+   advanced, unmerged or unrelated work and retained evidence.
+
+## Release exceptions
+
+Project-retrospective action-owned PRs merge after required checks by
+default. Honor an explicitly selected stop at the PR or working tree.
+Never tag or publish manually. Release runs only after Quality succeeds
+on a push to `main`.
+
+Never edit generated consumer projections directly. Change the catalog
+here. A reviewed release can publish an immutable version for consumers
+to pin.
+
 ## Knowledge graph and repository wiki operations
 
 The repo carries a deterministic **knowledge graph** — over the manifest, patterns, root docs, and the wiki — computed from source in memory, plus a **context wiki** (`wiki/` — journal, topics, plans) recording *why the repo is the way it is*. Both are ported from `@verndale/ai-orchestration`. Details: [`scripts/graph/README.md`](scripts/graph/README.md) and [`wiki/MECHANICS.md`](wiki/MECHANICS.md).
@@ -64,12 +115,6 @@ The repo carries a deterministic **knowledge graph** — over the manifest, patt
 - **Catalog and wiki wiring:** use `node scripts/wiki/navigate.cjs` for the exact relationship route. Open authored Markdown in Obsidian for visual exploration.
 
 Merge sync writes the journal entry for every merged pull request with a substantive change; after executing a plan, follow `wiki/MECHANICS.md` (journal entry + archived plan + topic Decisions) in the same delivery. Executed plans are archived with `pnpm wiki:archive-plan`; merge and issue workflows reconcile repo-qualified citations into Markdown and graph nodes derive offline `githubRefs` from them. Slack ingestion is intentionally **not** part of this subsystem.
-
-## Git delivery and release
-
-For repository maintenance, create a labeled GitHub issue with the `github-issue-creator` skill, update `main` from `origin/main`, then create an issue-keyed branch from that commit. Make scoped Conventional Commits with `git commit`; standalone Commitlint validates the local message and the PR title and commit range in CI. Use `.github/pull_request_template.md` for the six-section PR body, include `Closes #<issue-number>`, and run `pnpm run lint:pr`. Push the branch, open the PR against `main`, verify the saved title/body/issue link and required checks, and leave it open for review. Do not merge a repository maintenance PR. Project-retrospective action-owned PRs follow its bespoke publication contract: merge after required checks by default, or stop at the PR or working tree when that mode was explicitly selected. Do not manually tag or publish. Release runs only after Quality succeeds on a main push.
-
-Never edit generated consumer projections directly. Change the catalog here; a later reviewed release can publish an immutable package version and consumers can promote their exact pins.
 
 <!-- wiki-skill:start -->
 ## Context wiki navigation
