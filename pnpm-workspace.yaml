@@ -3,4 +3,4 @@ overrides:
   glob@13: 14.0.9
   'glob@>=13.0.5 <14.0.6': 14.0.9
   # Move the affected 10.x dependency paths past GHSA-c859-jr93-m5j4 and to the first fix for GHSA-3924-r96c-gp9w.
-  minimatch@10: 11.0.13
+  minimatch@10: 11.0.20
