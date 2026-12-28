@@ -30,6 +30,7 @@ Why this repo is the way it is: executed plans, decisions, and change history. R
 
 ## Journal
 
+- 2026-12-28 — [chore(deps): bump actions/create-github-app-token action to v3.5.0 [skip release]](journal/2026-12-28-chore-deps-bump-actions-create-github-app-token-action-to-v3.md) — stub, needs Why
 - 2026-12-21 — [Wiki merge recovery](journal/2026-12-21-wiki-merge-recovery.md) — retry temporary reads and verify merge outcomes.
 
 - 2026-12-19 — [Retire the wiki viewer](journal/2026-12-19-retire-wiki-viewer.md) — live catalog and wiki navigation.
