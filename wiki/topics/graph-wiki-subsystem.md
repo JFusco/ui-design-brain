@@ -20,6 +20,7 @@ The deterministic catalog and wiki relationship model, originally ported from ai
 
 ## Decisions
 
+- 2026-12-29 — chore(deps): bump @semantic-release/commit-analyzer to v14 [skip release] ([jfusco/ui-design-brain PR #228](https://github.com/jfusco/ui-design-brain/pull/228))
 - 2026-12-21 — ci(wiki): recover temporary merge failures ([jfusco/ui-design-brain PR #218](https://github.com/jfusco/ui-design-brain/pull/218))
 - 2026-12-21 — [Wiki merge recovery](../journal/2026-12-21-wiki-merge-recovery.md) — retry temporary reads and verify merge outcomes.
 

@@ -56,3 +56,14 @@ test('each metadata lint step carries the exact App guard after the guard step, 
   assert.match(quality, /run: pnpm run verify:ci/);
   assert.doesNotMatch(quality, /pin_courier|is-pin-courier/);
 });
+
+test('Renovate follows both verified Commitlint pins', () => {
+  const config = require('../../renovate.json');
+  const manifest = require('../../package.json');
+  const rule = config.packageRules.find(item => item.matchPackageNames?.includes('@commitlint/cli'));
+  assert.deepEqual(rule.matchManagers, ['npm']);
+  assert.deepEqual(rule.matchPackageNames, ['@commitlint/cli', '@commitlint/config-conventional']);
+  for (const name of rule.matchPackageNames) {
+    assert.equal(rule.allowedVersions, manifest.devDependencies[name]);
+  }
+});
