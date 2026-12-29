@@ -14,7 +14,7 @@ test('artifact inspection cannot fail on the currently published package version
   assert.doesNotMatch(workflow, /NPM_TOKEN|NPM_BOOTSTRAP_TOKEN/);
   assert.match(
     workflow,
-    /- name: Publish, tag, changelog, and GitHub release\s+(?:if:[^\n]+\s+)?env:\s+GITHUB_TOKEN: \$\{\{ github\.token \}\}\s+HUSKY: ['"]?0['"]?\s+run: pnpm exec semantic-release/,
+    /- name: Publish, tag, changelog, and GitHub release\s+(?:if:[^\n]+\s+)?env:\s+GITHUB_TOKEN: \$\{\{ github\.token \}\}\s+HUSKY: ['"]?0['"]?\s+run: node node_modules\/semantic-release\/bin\/semantic-release\.js/,
   );
 });
 
@@ -42,4 +42,14 @@ test('a published release waits for npm, then notifies the Pin Courier runner', 
   assert.match(workflow, /repositories: renovate-config\s+permission-contents: write/);
   assert.match(workflow, /run: node scripts\/registry-readiness\.cjs/);
   assert.match(workflow, /run: node scripts\/notify-pin-courier\.cjs/);
+});
+
+test('the release plugin runs on Node 26 while consumer checks stay on Node 24', async () => {
+  const source = fs.readFileSync(path.join(ROOT, '.github/workflows/release.yml'), 'utf8');
+  const [before, after] = source.split('run: node node_modules/semantic-release/bin/semantic-release.js');
+  const versions = text => Array.from(text.matchAll(/node-version: "([^"]+)"/g), match => match[1]);
+  assert.deepEqual(versions(before), ['24.14.0', '26.15.1']);
+  assert.equal(versions(after)[0], '24.14.0');
+  assert.ok(before.indexOf('pnpm install --frozen-lockfile') > before.indexOf('24.14.0'));
+  assert.ok(before.indexOf('pnpm install --frozen-lockfile') < before.indexOf('26.15.1'));
 });
