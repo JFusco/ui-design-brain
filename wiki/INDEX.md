@@ -30,6 +30,7 @@ Why this repo is the way it is: executed plans, decisions, and change history. R
 
 ## Journal
 
+- 2026-12-29 — [chore(deps): bump actions/setup-node action to v7 [skip release]](journal/2026-12-29-chore-deps-bump-actions-setup-node-action-to-v7-skip-release.md) — stub, needs Why
 - 2026-12-29 — [chore(deps): bump actions/checkout action to v7 [skip release]](journal/2026-12-29-chore-deps-bump-actions-checkout-action-to-v7-skip-release.md) — stub, needs Why
 - 2026-12-29 — [chore(deps): bump actions/cache action to v6 [skip release]](journal/2026-12-29-chore-deps-bump-actions-cache-action-to-v6-skip-release.md) — stub, needs Why
 - 2026-12-29 — [chore(deps): bump @semantic-release/commit-analyzer to v14 [skip release]](journal/2026-12-29-chore-deps-bump-semantic-release-commit-analyzer-to-v14-skip.md) — stub, needs Why
