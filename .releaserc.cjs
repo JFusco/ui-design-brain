@@ -28,7 +28,7 @@ module.exports = {
     ['./scripts/semantic-release-notes.cjs', { preset: 'conventionalcommits', presetConfig: {} }],
 
     [
-      '@semantic-release/npm',
+      require.resolve('@semantic-release/npm'),
       {
         npmPublish: true,
       },
