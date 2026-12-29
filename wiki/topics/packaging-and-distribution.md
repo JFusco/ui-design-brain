@@ -83,3 +83,7 @@ GitHub workflows provision the package.json pnpm version via Corepack. [Manifest
 - 2026-06-12 — De-duplicated the vendored copy through the `skills` CLI (vercel-labs/skills) instead of a submodule ([plan](../plans/2026-06-12-dedupe-ui-design-brain-via-skills-cli-plan.md)).
 - 2026-06-11 — Finalized a vendor-only distribution: npm package plus a consumer sync path ([plan](../plans/2026-06-11-finalize-ui-design-brain-npm-package-vendoring.md)).
 - 2026-06-11 — Extracted the catalog out of ai-orchestration into its own published repo ([plan](../plans/2026-06-11-extract-ui-design-brain-into-published-npm-package-plan.md)).
+
+## Commitlint maintenance
+
+Renovate follows the exact CLI and conventional preset versions validated by this repository. Upgrade the two packages, their policy checks and the Renovate constraint in one reviewed change. Verify release notes before changing the preset because it also affects changelog rendering.
