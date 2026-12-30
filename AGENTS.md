@@ -16,6 +16,22 @@ This repository owns canonical names, slugs, aliases, contextual disambiguation,
 Everything outside `skills/` is repo tooling (commits, release, CI). See [README.md](README.md) ("Where to find things") and [CONTRIBUTING.md](CONTRIBUTING.md) for the long-form detail.
 
 
+## Code and folder structure
+
+Keep patterns and their manifest together under `skills/ui-design-brain/`.
+Keep command entry points in `bin/`, catalog logic in `lib/`, graph tools
+in `scripts/graph/` and tests in `scripts/tests/`.
+
+Keep files focused on one responsibility. Follow the surrounding folder
+layout and naming conventions. Split independent behavior into its own file
+and test it at the boundary it changes.
+
+### Project workflows
+
+[Verification](#development-and-verification) · [Git delivery](#git-delivery-flow) · [Knowledge graph](#knowledge-graph-and-repository-wiki-operations) · [Context wiki](#context-wiki-navigation)
+
+This project uses its own catalog graph. Graphify is not configured here.
+
 ## Editing this skill
 
 **Whenever you edit, add, or change anything under `skills/ui-design-brain/`, follow Anthropic's agent-skill best practices and run its checklist before considering the change done:**
