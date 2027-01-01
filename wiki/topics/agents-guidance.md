@@ -13,4 +13,6 @@ How the repo's agent-facing guidance (`AGENTS.md`, `CONTRIBUTING.md`) is structu
 
 ## Decisions
 
+- 2027-01-01 — Route catalog maintenance to `skills/AGENTS.md` so local rules stay outside the published skill. [Journal](../journal/2027-01-01-pattern-authoring.md)
+
 - 2026-06-13 — Aligned `AGENTS.md` with the AGENTS.md best-practices spec and recorded the references in `CONTRIBUTING.md` ([plan](../plans/2026-06-13-align-agents-md-with-agents-md-best-practices.md)).

@@ -16,7 +16,7 @@ Every agent plan executed for this repo, gathered from Claude plan stores and Co
 - **out-of-scope** — targets another repo/product.
 - **not-verified** — recovered by `pnpm wiki:find-plans --archive`; nobody has checked yet whether it shipped.
 
-Totals: 17 implemented · 1 partial (18 plans).
+Totals: 18 implemented · 1 partial (19 plans).
 
 ## Plans
 
@@ -40,3 +40,4 @@ Totals: 17 implemented · 1 partial (18 plans).
 | 2026-12-14 | [Coordinate npm releases with automated merges](2026-12-14-coordinate-npm-releases-with-automated-merges--00acd13ce66e.md) | implemented | scripts/release/coordinate.cjs, [jfusco/ui-design-brain PR #197](https://github.com/jfusco/ui-design-brain/pull/197) | packaging-and-distribution |
 | 2026-12-14 | [Wait for delayed npm provenance](2026-12-14-wait-for-delayed-npm-provenance--a98051d164e0.md) | implemented | scripts/release/wait-for-attestation.cjs, [jfusco/ui-design-brain PR #201](https://github.com/jfusco/ui-design-brain/pull/201) | packaging-and-distribution |
 | 2026-12-21 | [Recover wiki merges after temporary read failures](2026-12-21-recover-wiki-merges-after-temporary-read-failures--08108e0f3749.md) | implemented | scripts/wiki/lib/merge-reads.cjs, [jfusco/ui-design-brain PR #218](https://github.com/jfusco/ui-design-brain/pull/218) | graph-wiki-subsystem |
+| 2027-01-01 | [Keep authoring rules outside the published skill](2027-01-01-pattern-authoring.md) | implemented | scripts/tests/instructions.test.mjs, https://github.com/JFusco/ui-design-brain/issues/262 | agents-guidance |
