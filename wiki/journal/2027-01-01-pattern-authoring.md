@@ -2,8 +2,9 @@
 date: 2027-01-01
 topics: [agents-guidance]
 plan: plans/2027-01-01-pattern-authoring.md
-pr: pending
+pr: https://github.com/jfusco/ui-design-brain/pull/263
 issue: https://github.com/JFusco/ui-design-brain/issues/262
+issues: ["https://github.com/jfusco/ui-design-brain/issues/262"]
 ---
 # Keep authoring rules outside the published skill
 
