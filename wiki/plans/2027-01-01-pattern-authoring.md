@@ -5,6 +5,7 @@ date: 2027-01-01
 evidence:
   - "scripts/tests/instructions.test.mjs"
   - "https://github.com/JFusco/ui-design-brain/issues/262"
+  - "jfusco/ui-design-brain PR #263 https://github.com/jfusco/ui-design-brain/pull/263 (merged 2027-01-01)"
 source_tool: file
 source: "https://github.com/JFusco/ui-design-brain/issues/262"
 topics: [agents-guidance]
