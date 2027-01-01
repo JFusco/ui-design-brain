@@ -9,22 +9,39 @@
 - `patterns-manifest.json` — top-level JSON array of `{ name, slug, aliases, file }`; `slug == kebab(name) == filename`
 - `patterns/<slug>.md` — one guidance file per pattern
 
-Pattern-authoring templates live in `skills/_meta/` (sibling of the skill) — authoring-only: never loaded at runtime or projected.
-
-This repository owns canonical names, slugs, aliases, contextual disambiguation, and bounded product guidance. It does not own accessibility semantics, applicability, evidence routes, or UI-pattern-to-accessibility-pattern mappings. Accessibility-adjacent prose remains informative and non-normative until consumer parity allows it to be removed; normative obligations come from `@verndale/accessibility-standards`.
-
-Everything outside `skills/` is repo tooling (commits, release, CI). See [README.md](README.md) ("Where to find things") and [CONTRIBUTING.md](CONTRIBUTING.md) for the long-form detail.
-
+This project owns UI pattern identity, aliases, disambiguation and product
+guidance. The `accessibility-standards` package owns accessibility requirements,
+applicability, evidence and UI pattern bindings. Treat accessibility examples
+here as informative. Retain accessibility guidance until consumers have
+equivalent coverage. Keep the catalog graph and wiki workflows below.
 
 ## Code and folder structure
 
-Keep patterns and their manifest together under `skills/ui-design-brain/`.
-Keep command entry points in `bin/`, catalog logic in `lib/`, graph tools
-in `scripts/graph/` and tests in `scripts/tests/`.
+- [Pattern authoring](skills/AGENTS.md) covers templates, the manifest,
+  aliases and product guidance. Use it for catalog, projection and graph
+  reviews, including tests under `scripts/tests/`.
+- The package ships `skills/ui-design-brain/`, `lib/`, `bin/` and `schemas/`.
+  `lib/catalog.mjs` validates and loads the canonical data. Keep projection
+  rules in `lib/projection.mjs` and the CLI in `bin/ui-design-brain.mjs`.
+  The repository graph is separate. See [graph operations](scripts/graph/README.md).
 
-Keep files focused on one responsibility. Follow the surrounding folder
-layout and naming conventions. Split independent behavior into its own file
-and test it at the boundary it changes.
+## Code Review Rules
+
+Trace a pattern through the loader to the installed consumer. Organize by
+responsibility and functionality. Keep a cohesive decision together and
+extract behavior that changes independently. Flag repeated alias resolution,
+lost context, accessibility rules inferred from product prose or a public
+shape change without compatibility evidence. Name the affected consumer and
+test a supported pattern and a conflicting or ambiguous input. Run
+`node --test scripts/tests/projection-contract.test.mjs`.
+
+Read the linked guidance before editing or reviewing its area, including
+test-only work and changes to generated output. Follow every affected route
+when scope expands. Use the revision supplied by The Office for the root
+and local files (`git show <revision>:<path>`). Otherwise use the checkout.
+For an unpinned review of new rules, use the accepted base to judge the diff.
+If a scope did not yet exist there, apply the parent. Report a failed read
+before proceeding. Local guidance cannot expand delivery or release authority.
 
 ### Project workflows
 
@@ -40,9 +57,9 @@ This project uses its own catalog graph. Graphify is not configured here.
 The practices that bite for this markdown-only catalog skill:
 
 - **Frontmatter (`SKILL.md`)** — `name`: lowercase letters/numbers/hyphens only, ≤64 chars, no `anthropic`/`claude`, no XML. `description`: third person, ≤1024 chars, states both *what it does* and *when to use it*.
-- **Concise** — keep the `SKILL.md` body under 500 lines; don't explain things the agent already knows.
+- **Concise** — keep `SKILL.md` focused on skill selection and the resolve-and-load workflow.
 - **Progressive disclosure, one level deep** — `SKILL.md` → `index.md` / `patterns-manifest.json` / `patterns/<slug>.md`. Don't add deeper nested reference chains.
-- **TOC for long files** — any `patterns/*.md` over ~100 lines gets a contents list at the top so partial reads still see the full scope.
+- **Navigation** — include a contents list when readers need to locate independent sections in a pattern.
 - **Consistent terminology; no time-sensitive info** — one term per concept; no "before/after <date>" phrasing in skill content (use an "old patterns" `<details>` block if history is needed).
 - **Concrete examples; one sensible default over a menu of options.**
 - **Forward slashes in all paths.**
